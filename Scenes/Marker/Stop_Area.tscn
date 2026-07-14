@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://rae4hoja8pg2"]
+
+[ext_resource type="Script" uid="uid://bin70hf06k6la" path="res://Scenes/Marker/stop_area.gd" id="1_owe6i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_byviu"]
+
+[node name="Stop_Area" type="Marker2D" unique_id=235256941]
+script = ExtResource("1_owe6i")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=220905016 groups=["stop_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=607719756]
+shape = SubResource("RectangleShape2D_byviu")

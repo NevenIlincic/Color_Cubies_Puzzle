@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2mek5gbfnwed"]
+
+[ext_resource type="PackedScene" uid="uid://cskbyp1ld5wse" path="res://Scenes/Player/Player.tscn" id="1_tjo2p"]
+[ext_resource type="Texture2D" uid="uid://ctweibyou285w" path="res://Sprites/Cubies/purple.png" id="2_jujdq"]
+
+[node name="Player" unique_id=1139412179 instance=ExtResource("1_tjo2p")]
+player_tile_id = 3
+
+[node name="Player_Sprite" parent="." index="0" unique_id=1237035963]
+texture = ExtResource("2_jujdq")

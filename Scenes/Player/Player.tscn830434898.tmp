@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cskbyp1ld5wse"]
+
+[ext_resource type="Script" uid="uid://bxgytj8e4sp5g" path="res://Scenes/Player/player.gd" id="1_ft8w5"]
+[ext_resource type="Texture2D" uid="uid://dw7btrt3r0ogf" path="res://Sprites/Cubies/New Piskel-1.png (67).png" id="1_s0eop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjc5n"]
+size = Vector2(26, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhwqp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moqms"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cl7co"]
+
+[node name="Player" type="Node2D" unique_id=1139412179]
+script = ExtResource("1_ft8w5")
+
+[node name="Player_Sprite" type="Sprite2D" parent="." unique_id=1237035963]
+texture = ExtResource("1_s0eop")
+
+[node name="Left_Indicator" type="Area2D" parent="." unique_id=1334162476]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left_Indicator" unique_id=1152732480]
+position = Vector2(-32, 0)
+shape = SubResource("RectangleShape2D_06txj")
+
+[node name="Hit_Box" type="Area2D" parent="." unique_id=785243431]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hit_Box" unique_id=1113096601]
+shape = SubResource("RectangleShape2D_jjc5n")
+
+[node name="Right_Indicator" type="Area2D" parent="." unique_id=773486391]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right_Indicator" unique_id=1885352834]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_fhwqp")
+
+[node name="Top_Indicator" type="Area2D" parent="." unique_id=42810509]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top_Indicator" unique_id=196209054]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_moqms")
+
+[node name="Down_Indicator" type="Area2D" parent="." unique_id=1274366081]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down_Indicator" unique_id=2127023099]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_cl7co")
