@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bcgjarvo8plw2"]
+
+[ext_resource type="Script" uid="uid://b5sl0k3ov08qp" path="res://Scenes/Splash/splash.gd" id="1_qowkc"]
+[ext_resource type="Texture2D" uid="uid://c2mryi85jk0m5" path="res://Sprites/Splash/Splash_White.png" id="1_xot6a"]
+
+[sub_resource type="Curve" id="Curve_deok4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9917355, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qowkc"]
+curve = SubResource("Curve_deok4")
+
+[sub_resource type="Curve" id="Curve_5gixa"]
+_limits = [0.0, 25.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 25), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_eiwyq"]
+curve = SubResource("Curve_5gixa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qowkc"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_eiwyq")
+alpha_curve = SubResource("CurveTexture_qowkc")
+
+[node name="Splash" type="GPUParticles2D" unique_id=2070789729]
+texture_filter = 1
+texture_repeat = 1
+emitting = false
+amount = 1
+texture = ExtResource("1_xot6a")
+lifetime = 2.0
+one_shot = true
+speed_scale = 8.0
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_qowkc")
+script = ExtResource("1_qowkc")

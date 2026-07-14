@@ -24,6 +24,7 @@ var stop_area_marker: StopArea
 
 #color
 @export var player_tile_id: int = 0;
+@export var splash_color: Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

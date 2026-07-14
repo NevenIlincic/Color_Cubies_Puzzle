@@ -5,6 +5,7 @@
 
 [node name="Player" unique_id=1139412179 instance=ExtResource("1_q2h1i")]
 player_tile_id = 5
+splash_color = Color(0.940625, 0.44091797, 0, 1)
 
 [node name="Player_Sprite" parent="." index="0" unique_id=1237035963]
 texture = ExtResource("2_fdxn5")
