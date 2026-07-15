@@ -9,3 +9,6 @@ splash_color = Color(0.928125, 0.88777333, 0.0058008037, 1)
 
 [node name="Player_Sprite" parent="." index="0" unique_id=1237035963]
 texture = ExtResource("2_gtw5y")
+
+[node name="Move_Trail" parent="." index="6" unique_id=565977290]
+texture = ExtResource("2_gtw5y")

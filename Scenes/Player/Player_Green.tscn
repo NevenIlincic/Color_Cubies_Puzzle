@@ -11,3 +11,6 @@ splash_color = Color(0.025585938, 0.81875, 0, 1)
 texture_filter = 1
 texture_repeat = 1
 texture = ExtResource("2_d1ynp")
+
+[node name="Move_Trail" parent="." index="6" unique_id=565977290]
+texture = ExtResource("2_d1ynp")

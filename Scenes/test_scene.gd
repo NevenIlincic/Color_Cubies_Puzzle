@@ -1,7 +1,12 @@
 extends Node2D
+class_name Level
 
 var players: Array[Node]
+#TILEMAPS
 @onready var map: TileMapLayer = $Map
+@onready var wall_tile_map: TileMapLayer = $Wall_TileMap
+
+
 var last_colored_cell: Vector2i = Vector2i(-999, -999)
 @onready var camera: Camera2D = $Camera
 
@@ -9,10 +14,47 @@ var last_colored_cell: Vector2i = Vector2i(-999, -999)
 const SPLASH_SCENE = preload("uid://bcgjarvo8plw2")
 var particle_pool: Array[SplashEffect] = []
 
+#SOUND
+@onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
+@onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
+
+
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
 	Signals.spawn_new_player.connect(spawn_new_player)
+	Signals.spawn_circle_glow.connect(spawn_wall_glow)
+	BackgroundAudioManager.play_background_sound()
 
+func spawn_wall_glow():
+	var used_cells = wall_tile_map.get_used_cells()
+	var target_cells = []
+	
+	#for cell in used_cells:
+		#if wall_tile_map.get_cell_source_id(cell) == 0:
+			#target_cells.append(cell)
+	
+	var tween = create_tween()
+	
+	tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
+	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.5) # Vraća se
+	#var used_cells = map.get_used_cells()
+	#
+	#for cell in used_cells:
+		#var cell_center = map.to_global(map.map_to_local(cell))
+		#var current_source_id = map.get_cell_source_id(cell)
+		#if current_source_id == 1:
+			## 1. Promeni u "svetlu" alternativu
+			#map.set_cell(cell, 1, Vector2i(0, 0), 0) # Neka 2 bude "glow" alternativa
+			#
+			## 2. Sačekaj malo (koristi timer)
+			#await get_tree().create_timer(0.2).timeout
+			#
+			## 3. Vrati u original
+			#map.set_cell(cell, 1, Vector2i(0, 0), 1) # Vrati na originalnu alternativu
+
+			#TileGlowManager.spawn_paint_particles(cell_center, -1, self, true)
+
+			
 func _process(delta: float) -> void:
 	for player in players:
 		if player:
@@ -20,11 +62,17 @@ func _process(delta: float) -> void:
 			var cell_center = map.to_global(map.map_to_local(tile_map_pos))
 			
 			var distance_to_center = player.global_position.distance_to(cell_center)
-			
+			var current_alt_id = map.get_cell_alternative_tile(tile_map_pos)
 			if player.global_position.distance_to(cell_center) < 20.0:
-				if tile_map_pos != last_colored_cell:
+				if current_alt_id != player.player_tile_id:
+					
+					TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self, false)
 					map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
-					last_colored_cell = tile_map_pos
+					tile_coloring_sound.play()
+				#if tile_map_pos != last_colored_cell:
+					#map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
+					#last_colored_cell = tile_map_pos
+					#TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self)
 
 func spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", tile_id_1, tile_id_2, spawn_position)
@@ -48,18 +96,16 @@ func _spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 		map.set_cell(start_tile, 0, Vector2i(0, 0), new_player.player_tile_id)
 		last_colored_cell = start_tile
 		
-	shake_camera()
+	camera.shake_camera()
 	spawn_paint_particles(spawn_position, splash_color)
+	player_colliding_sound.play()
 
 func snap_to_grid(player: Player):
 	var tile_pos = map.local_to_map(map.to_local(player.global_position))
 	var cell_center = map.to_global(map.map_to_local(tile_pos))
 	player.global_position = cell_center
 
-func shake_camera():
-	camera.offset = Vector2(randf_range(-5, 5), randf_range(-5, 5))
-	create_tween().tween_property(camera, "offset", Vector2.ZERO, 0.2)
-	
+
 func get_particle_from_pool() -> SplashEffect:
 	for p in particle_pool:
 		if not p.emitting:

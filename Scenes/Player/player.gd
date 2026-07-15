@@ -26,9 +26,8 @@ var stop_area_marker: StopArea
 @export var player_tile_id: int = 0;
 @export var splash_color: Color
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+#particles
+@onready var move_trail: GPUParticles2D = $Move_Trail
 
 func _unhandled_input(event: InputEvent) -> void:
 	if can_read_input:
@@ -36,18 +35,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			if can_move_right:
 				horizontal_direction = 1.0
 				can_read_input = false
+				move_trail.emitting = true
 		if Input.is_action_just_pressed("left"):
 			if can_move_left:
 				horizontal_direction = -1.0
 				can_read_input = false
+				move_trail.emitting = true
 		if Input.is_action_just_pressed("up"):
 			if can_move_up:
 				vertical_direction = -1.0
 				can_read_input = false
+				move_trail.emitting = true
+				#move_trail.process_material.gravity = Vector2(0.0, -500.0)
 		if Input.is_action_just_pressed("down"):
 			if can_move_down:
 				vertical_direction = 1.0
 				can_read_input = false
+				move_trail.emitting = true
 			
 func _process(delta: float) -> void:
 	global_position.x += horizontal_direction * SPEED
@@ -55,6 +59,7 @@ func _process(delta: float) -> void:
 	
 	if horizontal_direction == 0.0 and vertical_direction == 0.0:
 		can_read_input = true
+		move_trail.emitting = false
 
 #PLAYER HITBOX
 func _on_hit_box_area_entered(area: Area2D) -> void:

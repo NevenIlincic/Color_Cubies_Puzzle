@@ -9,3 +9,6 @@ splash_color = Color(0.66875, 0.0041797035, 0.61475354, 1)
 
 [node name="Player_Sprite" parent="." index="0" unique_id=1237035963]
 texture = ExtResource("2_jujdq")
+
+[node name="Move_Trail" parent="." index="6" unique_id=565977290]
+texture = ExtResource("2_jujdq")
