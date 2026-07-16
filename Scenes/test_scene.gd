@@ -5,6 +5,7 @@ var players: Array[Node]
 #TILEMAPS
 @onready var map: TileMapLayer = $Map
 @onready var wall_tile_map: TileMapLayer = $Wall_TileMap
+@onready var required_tile_map: TileMapLayer = $Required_TileMap
 
 
 var last_colored_cell: Vector2i = Vector2i(-999, -999)
@@ -17,62 +18,89 @@ var particle_pool: Array[SplashEffect] = []
 #SOUND
 @onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
 @onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
+@onready var player_moving_sound: AudioStreamPlayer2D = $Player_Moving_Sound
 
+var required_painted_cells: Dictionary = {}
+var checked_cells: Dictionary = {}
+var painted_cells_total: int = 0
+var wrong_painted_cells_total: int = 0
 
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.spawn_circle_glow.connect(spawn_wall_glow)
 	BackgroundAudioManager.play_background_sound()
+	fill_required_painted_cells_dict()
 
+func fill_required_painted_cells_dict():
+	var total_required: int = 0
+	var used_cells = required_tile_map.get_used_cells()
+	
+	for cell in used_cells:
+		var source_id = required_tile_map.get_cell_source_id(cell)
+		
+		if source_id == 0:
+			var atlas_coords = required_tile_map.get_cell_atlas_coords(cell)
+			var alt_id = required_tile_map.get_cell_alternative_tile(cell)
+			
+			if alt_id != 0:
+				required_painted_cells[cell] = alt_id
+			
+			# Ako je ćelija već u "pobedničkoj" boji (npr. alt_id == 2)
+			# povećaj brojač odmah na početku
+			#if alt_id == 2:
+				#correct_painted_count += 1
+				
+			# Brojimo koliko ukupno ćelija za bojenje imamo
+				total_required += 1
+
+	print("Mapa skenirana. Ukupno ćelija za bojenje: ", total_required)
 func spawn_wall_glow():
 	var used_cells = wall_tile_map.get_used_cells()
-	var target_cells = []
-	
-	#for cell in used_cells:
-		#if wall_tile_map.get_cell_source_id(cell) == 0:
-			#target_cells.append(cell)
-	
 	var tween = create_tween()
 	
 	tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
 	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.5) # Vraća se
-	#var used_cells = map.get_used_cells()
-	#
-	#for cell in used_cells:
-		#var cell_center = map.to_global(map.map_to_local(cell))
-		#var current_source_id = map.get_cell_source_id(cell)
-		#if current_source_id == 1:
-			## 1. Promeni u "svetlu" alternativu
-			#map.set_cell(cell, 1, Vector2i(0, 0), 0) # Neka 2 bude "glow" alternativa
-			#
-			## 2. Sačekaj malo (koristi timer)
-			#await get_tree().create_timer(0.2).timeout
-			#
-			## 3. Vrati u original
-			#map.set_cell(cell, 1, Vector2i(0, 0), 1) # Vrati na originalnu alternativu
-
-			#TileGlowManager.spawn_paint_particles(cell_center, -1, self, true)
 
 			
 func _process(delta: float) -> void:
 	for player in players:
 		if player:
-			var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
-			var cell_center = map.to_global(map.map_to_local(tile_map_pos))
+			change_tile_map_cell_color(player)
+
+func change_tile_map_cell_color(player):
+	var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
+	var cell_center = map.to_global(map.map_to_local(tile_map_pos))
+	var distance_to_center = player.global_position.distance_to(cell_center)
+	var current_alt_id = map.get_cell_alternative_tile(tile_map_pos)
+	
+	if player.global_position.distance_to(cell_center) < 10.0:
+		if current_alt_id != player.player_tile_id:
+			TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self, false)
+			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
+			tile_coloring_sound.play()
+			change_painted_cells_counters(tile_map_pos, current_alt_id, player)
+		else:
+			if player.current_tile_position != tile_map_pos:
+				player.current_tile_position = tile_map_pos
+				player_moving_sound.play()
+
+func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, player):
+	if required_painted_cells.has(tile_map_pos):
+		if required_painted_cells[tile_map_pos] == player.player_tile_id: #AKO JE ISPRAVNO OBOJEN IGRAC PRESAO PREKO POTREBNE CELIJE
+			painted_cells_total += 1
+			check_is_level_completed()
+		else:
+			if required_painted_cells[tile_map_pos] == current_alt_id: #AKO JE POGRESNO OBOJEN IGRAC PRESAO PREKO ISPRAVNO OBOJENE CELIJE
+				painted_cells_total -= 1
 			
-			var distance_to_center = player.global_position.distance_to(cell_center)
-			var current_alt_id = map.get_cell_alternative_tile(tile_map_pos)
-			if player.global_position.distance_to(cell_center) < 20.0:
-				if current_alt_id != player.player_tile_id:
-					
-					TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self, false)
-					map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
-					tile_coloring_sound.play()
-				#if tile_map_pos != last_colored_cell:
-					#map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
-					#last_colored_cell = tile_map_pos
-					#TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self)
+	else:
+		wrong_painted_cells_total += 1
+	print(painted_cells_total, " ", wrong_painted_cells_total)
+
+func check_is_level_completed():
+	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):
+		print("PRESAO!")
 
 func spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", tile_id_1, tile_id_2, spawn_position)

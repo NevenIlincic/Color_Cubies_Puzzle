@@ -29,6 +29,8 @@ var stop_area_marker: StopArea
 #particles
 @onready var move_trail: GPUParticles2D = $Move_Trail
 
+var current_tile_position: Vector2i
+
 func _unhandled_input(event: InputEvent) -> void:
 	if can_read_input:
 		if Input.is_action_just_pressed("right"):
