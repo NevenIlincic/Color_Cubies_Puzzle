@@ -96,7 +96,7 @@ func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, 
 			
 	else:
 		wrong_painted_cells_total += 1
-	print(painted_cells_total, " ", wrong_painted_cells_total)
+	#print(painted_cells_total, " ", wrong_painted_cells_total)
 
 func check_is_level_completed():
 	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):

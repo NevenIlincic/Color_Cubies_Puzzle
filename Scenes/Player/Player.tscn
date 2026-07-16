@@ -2,16 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bxgytj8e4sp5g" path="res://Scenes/Player/player.gd" id="1_ft8w5"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjc5n"]
 size = Vector2(26, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhwqp"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_moqms"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cl7co"]
 
 [sub_resource type="Curve" id="Curve_ft8w5"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -53,34 +45,10 @@ script = ExtResource("1_ft8w5")
 
 [node name="Player_Sprite" type="Sprite2D" parent="." unique_id=1237035963]
 
-[node name="Left_Indicator" type="Area2D" parent="." unique_id=1334162476]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Left_Indicator" unique_id=1152732480]
-position = Vector2(-48, 0)
-shape = SubResource("RectangleShape2D_06txj")
-
 [node name="Hit_Box" type="Area2D" parent="." unique_id=785243431 groups=["player_hitbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hit_Box" unique_id=1113096601]
 shape = SubResource("RectangleShape2D_jjc5n")
-
-[node name="Right_Indicator" type="Area2D" parent="." unique_id=773486391]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right_Indicator" unique_id=1885352834]
-position = Vector2(48, 0)
-shape = SubResource("RectangleShape2D_fhwqp")
-
-[node name="Top_Indicator" type="Area2D" parent="." unique_id=42810509]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Top_Indicator" unique_id=196209054]
-position = Vector2(0, -48)
-shape = SubResource("RectangleShape2D_moqms")
-
-[node name="Down_Indicator" type="Area2D" parent="." unique_id=1274366081]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Down_Indicator" unique_id=2127023099]
-position = Vector2(0, 48)
-shape = SubResource("RectangleShape2D_cl7co")
 
 [node name="Move_Trail" type="GPUParticles2D" parent="." unique_id=565977290]
 emitting = false
@@ -89,12 +57,4 @@ speed_scale = 2.34
 fixed_fps = 0
 process_material = SubResource("ParticleProcessMaterial_jmcll")
 
-[connection signal="area_entered" from="Left_Indicator" to="." method="_on_left_indicator_area_entered"]
-[connection signal="area_exited" from="Left_Indicator" to="." method="_on_left_indicator_area_exited"]
 [connection signal="area_entered" from="Hit_Box" to="." method="_on_hit_box_area_entered"]
-[connection signal="area_entered" from="Right_Indicator" to="." method="_on_right_indicator_area_entered"]
-[connection signal="area_exited" from="Right_Indicator" to="." method="_on_right_indicator_area_exited"]
-[connection signal="area_entered" from="Top_Indicator" to="." method="_on_top_indicator_area_entered"]
-[connection signal="area_exited" from="Top_Indicator" to="." method="_on_top_indicator_area_exited"]
-[connection signal="area_entered" from="Down_Indicator" to="." method="_on_down_indicator_area_entered"]
-[connection signal="area_exited" from="Down_Indicator" to="." method="_on_down_indicator_area_exited"]

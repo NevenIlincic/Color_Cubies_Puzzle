@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cgo0dc4g8nc6x"]
+
+[ext_resource type="Script" uid="uid://kvayb4raaijw" path="res://Scenes/Marker/redirect_area.gd" id="1_ivpos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
+
+[node name="Redirect_Area" type="Marker2D" unique_id=524859982]
+script = ExtResource("1_ivpos")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=283945696 groups=["redirect_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1315644603]
+shape = SubResource("RectangleShape2D_06txj")
