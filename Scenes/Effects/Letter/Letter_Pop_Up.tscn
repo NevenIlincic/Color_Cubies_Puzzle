@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dvb1oiwoewmxa"]
+
+[ext_resource type="Script" uid="uid://nn75jejh04q6" path="res://Scenes/Effects/Letter/letter_pop_up.gd" id="1_s1ng8"]
+
+[sub_resource type="Animation" id="Animation_3l1ov"]
+resource_name = "Pop_Up_Animation"
+length = 1.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.625, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["LEVEL COMPLETED"]
+}
+
+[sub_resource type="Animation" id="Animation_s1ng8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["LEVEL COMPLETED"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1ng8"]
+_data = {
+&"Pop_Up_Animation": SubResource("Animation_3l1ov"),
+&"RESET": SubResource("Animation_s1ng8")
+}
+
+[node name="Letter_Label" type="Label" unique_id=841675773]
+texture_filter = 1
+texture_repeat = 1
+offset_top = -9.0
+offset_right = 496.0
+offset_bottom = 55.0
+pivot_offset = Vector2(248, 32)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL COMPLETED"
+script = ExtResource("1_s1ng8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1041301833]
+libraries/ = SubResource("AnimationLibrary_s1ng8")

@@ -61,6 +61,7 @@ func spawn_circle_glow_effect(pos: Vector2, current_level: Level):
 
 func clear_particle_pool():
 	particle_pool.clear()
+	active_cell_effects.clear()
 func clear_circle_glow_particle_pool():
 	circle_glow_pool.clear()
 

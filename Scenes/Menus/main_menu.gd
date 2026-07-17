@@ -32,7 +32,8 @@ var particle_pool: Array[SplashEffect] = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
-	BackgroundAudioManager.play_background_sound()
+	if not BackgroundAudioManager.playing:
+		BackgroundAudioManager.play_background_sound()
 	Signals.spawn_circle_glow.connect(on_beat_punch)
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.show_main_menu.connect(_show_main_menu)
@@ -227,3 +228,4 @@ func _on_options_label_gui_input(event: InputEvent) -> void:
 		options_node.visible = true
 		main_menu_labels.visible = false
 		level_node.visible = false
+		

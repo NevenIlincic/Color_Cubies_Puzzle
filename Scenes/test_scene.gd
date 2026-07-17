@@ -19,6 +19,7 @@ var particle_pool: Array[SplashEffect] = []
 @onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
 @onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
 @onready var player_moving_sound: AudioStreamPlayer2D = $Player_Moving_Sound
+@onready var level_completed_sound: AudioStreamPlayer2D = $Level_Completed_Sound
 
 var required_painted_cells: Dictionary = {}
 var checked_cells: Dictionary = {}
@@ -26,12 +27,17 @@ var painted_cells_total: int = 0
 var wrong_painted_cells_total: int = 0
 
 @onready var pause_menu: Node2D = $Pause_Menu
+#LABELS
+@onready var letter_label: Label = $Letter_Label
+@onready var next_level_label: Label = $Next_Level_Label
+@onready var main_menu_label: Label = $Main_Menu_Label
 
 
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
 	connect_to_signals()
-	BackgroundAudioManager.play_background_sound()
+	if not BackgroundAudioManager.playing:
+		BackgroundAudioManager.play_background_sound()
 	fill_required_painted_cells_dict()
 	pause_menu.visible = false
 
@@ -79,32 +85,31 @@ func spawn_wall_glow():
 			
 func _process(delta: float) -> void:
 	for player in players:
-		if player:
-			change_tile_map_cell_color(player)
+		if not player: continue
+		
+		var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
+		
+		if tile_map_pos != player.current_tile_position:
+			handle_tile_change(player, tile_map_pos)
+			player.current_tile_position = tile_map_pos
 
-func change_tile_map_cell_color(player):
-	var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
+func handle_tile_change(player, tile_map_pos):
 	var cell_center = map.to_global(map.map_to_local(tile_map_pos))
-	var distance_to_center = player.global_position.distance_to(cell_center)
 	var current_alt_id = map.get_cell_alternative_tile(tile_map_pos)
 	
-	if player.global_position.distance_to(cell_center) < 10.0:
-		if player.current_tile_position == tile_map_pos:
-			return
-		if current_alt_id != player.player_tile_id:
-			var tile_index = player.player_tile_id
-			if current_alt_id in player.available_tile_id_for_mix:
-				tile_index = current_alt_id + player.player_tile_id
-				
-			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
-			TileGlowManager.spawn_paint_particles(cell_center, tile_map_pos, tile_index, self, false)
-
-			player.current_tile_position = tile_map_pos
+	if current_alt_id != player.player_tile_id:
+		var tile_index = player.player_tile_id
+		if current_alt_id in player.available_tile_id_for_mix:
+			tile_index = current_alt_id + player.player_tile_id
+			
+		map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
+		TileGlowManager.spawn_paint_particles(cell_center, tile_map_pos, tile_index, self, false)
+		if Options.is_effect_sound_on:
 			tile_coloring_sound.play()
-		else:
-			if player.current_tile_position != tile_map_pos:
-				player.current_tile_position = tile_map_pos
-				player_moving_sound.play()
+		change_painted_cells_counters(tile_map_pos, current_alt_id, tile_index)
+	else:
+		if Options.is_effect_sound_on:
+			player_moving_sound.play()
 
 func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, new_alt_id: int):
 	if required_painted_cells.has(tile_map_pos):
@@ -120,8 +125,14 @@ func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, 
 
 func check_is_level_completed():
 	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):
-		print("PRESAO!")
-
+		next_level_label.visible = true
+		main_menu_label.visible = true
+		level_completed_sound.play()
+		letter_label.play_animation()
+		for player in players:
+			player.stop_player()
+			player.is_level_completed = true
+			
 func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", player_1, player_2, spawn_position)
 
@@ -170,3 +181,10 @@ func spawn_paint_particles(pos: Vector2, color: Color):
 	p.global_position = pos
 	p.process_material.set("color", color)
 	p.play_effect()
+
+
+func _on_main_menu_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		TileGlowManager.clear_particle_pool()
+		TileGlowManager.clear_circle_glow_particle_pool()
+		get_tree().change_scene_to_file("res://Scenes/Menus/Main_Menu.tscn")

@@ -17,6 +17,8 @@ var can_move_down: bool = true
 var can_move_left: bool = true
 var can_move_right: bool = true
 
+var is_level_completed: bool = false
+
 var is_colliding_with_player: bool = false
 
 #color
@@ -32,23 +34,23 @@ var current_tile_position: Vector2i
 func _unhandled_input(event: InputEvent) -> void:
 	if can_read_input:
 		if Input.is_action_just_pressed("right"):
-			if can_move_right:
+			if can_move_right and not is_level_completed:
 				horizontal_direction = 1.0
 				can_read_input = false
 				move_trail.emitting = true
 		if Input.is_action_just_pressed("left"):
-			if can_move_left:
+			if can_move_left and not is_level_completed:
 				horizontal_direction = -1.0
 				can_read_input = false
 				move_trail.emitting = true
 		if Input.is_action_just_pressed("up"):
-			if can_move_up:
+			if can_move_up and not is_level_completed:
 				vertical_direction = -1.0
 				can_read_input = false
 				move_trail.emitting = true
 				#move_trail.process_material.gravity = Vector2(0.0, -500.0)
 		if Input.is_action_just_pressed("down"):
-			if can_move_down:
+			if can_move_down and not is_level_completed:
 				vertical_direction = 1.0
 				can_read_input = false
 				move_trail.emitting = true

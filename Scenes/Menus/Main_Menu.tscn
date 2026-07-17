@@ -127,6 +127,18 @@ size = Vector2(1224, 148)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ptidh"]
 size = Vector2(1384, 96)
 
+[sub_resource type="Animation" id="Animation_pckku"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_3jd6m"]
+resource_name = "cleared_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pckku"]
+_data = {
+&"RESET": SubResource("Animation_pckku"),
+&"cleared_animation": SubResource("Animation_3jd6m")
+}
+
 [node name="MainMenu" type="Node2D" unique_id=180495047]
 script = ExtResource("1_1ojwa")
 
@@ -147,15 +159,13 @@ tile_set = SubResource("TileSet_5j333")
 
 [node name="Tile_Coloring_Sound" type="AudioStreamPlayer2D" parent="." unique_id=114641217]
 stream = ExtResource("11_li0tr")
-volume_db = 15.0
 
 [node name="Player_Colliding_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1813903899]
 stream = ExtResource("12_68qe0")
-volume_db = 10.0
+volume_db = 5.0
 
 [node name="Player_Moving_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1117439436]
 stream = ExtResource("13_l8nuj")
-volume_db = 10.0
 
 [node name="Player" parent="." unique_id=1139412179 instance=ExtResource("14_68qe0")]
 position = Vector2(352, 416)
@@ -369,6 +379,9 @@ visible = false
 [node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=529818725]
 stream = ExtResource("23_3jd6m")
 volume_db = 5.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1685541984]
+libraries/ = SubResource("AnimationLibrary_pckku")
 
 [connection signal="gui_input" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_gui_input"]
 [connection signal="mouse_entered" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_entered"]
