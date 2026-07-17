@@ -25,12 +25,25 @@ var checked_cells: Dictionary = {}
 var painted_cells_total: int = 0
 var wrong_painted_cells_total: int = 0
 
+@onready var pause_menu: Node2D = $Pause_Menu
+
+
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
-	Signals.spawn_new_player.connect(spawn_new_player)
-	Signals.spawn_circle_glow.connect(spawn_wall_glow)
+	connect_to_signals()
 	BackgroundAudioManager.play_background_sound()
 	fill_required_painted_cells_dict()
+	pause_menu.visible = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_pressed("map"):
+		pause_menu.visible = true
+	if Input.is_action_just_released("map"):
+		pause_menu.visible = false
+
+func connect_to_signals():
+	Signals.spawn_new_player.connect(spawn_new_player)
+	Signals.spawn_circle_glow.connect(spawn_wall_glow)
 
 func fill_required_painted_cells_dict():
 	var total_required: int = 0
@@ -56,11 +69,12 @@ func fill_required_painted_cells_dict():
 
 	print("Mapa skenirana. Ukupno ćelija za bojenje: ", total_required)
 func spawn_wall_glow():
+	camera.punch_zoom()
 	var used_cells = wall_tile_map.get_used_cells()
 	var tween = create_tween()
 	
 	tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
-	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.5) # Vraća se
+	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
 
 			
 func _process(delta: float) -> void:
@@ -85,7 +99,7 @@ func change_tile_map_cell_color(player):
 			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
 			TileGlowManager.spawn_paint_particles(cell_center, tile_index, self, false)
 
-			player.current_tile_position = tile_map_pos	
+			player.current_tile_position = tile_map_pos
 			tile_coloring_sound.play()
 			change_painted_cells_counters(tile_map_pos, current_alt_id, tile_index)
 		else:
@@ -126,10 +140,11 @@ func _spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 		
 		#Set splash color
 		splash_color = new_player.splash_color
-		
 		var start_tile = map.local_to_map(map.to_local(spawn_position))
+		var cell_center = map.to_global(map.map_to_local(start_tile))
 		map.set_cell(start_tile, 0, Vector2i(0, 0), new_player.player_tile_id)
-		
+		TileGlowManager.spawn_paint_particles(cell_center, new_player.player_tile_id, self, false)
+
 	camera.shake_camera()
 	spawn_paint_particles(spawn_position, splash_color)
 	player_colliding_sound.play()

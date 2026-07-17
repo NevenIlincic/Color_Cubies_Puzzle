@@ -52,6 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				vertical_direction = 1.0
 				can_read_input = false
 				move_trail.emitting = true
+
 			
 func _process(delta: float) -> void:
 	global_position.x += horizontal_direction * SPEED
