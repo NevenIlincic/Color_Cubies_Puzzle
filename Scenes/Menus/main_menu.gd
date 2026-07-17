@@ -16,12 +16,14 @@ var random_positions: Array[Vector2i] = []
 #MENU NODES
 @onready var main_menu_labels: Node2D = $Main_Menu_Labels
 @onready var level_node: Node2D = $Level_Node
+@onready var options_node: Node2D = $Options_Node
 
 #SOUNDS
 @onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
 @onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
 @onready var player_moving_sound: AudioStreamPlayer2D = $Player_Moving_Sound
 @onready var label_hover_sound: AudioStreamPlayer2D = $Label_Hover_Sound
+@onready var button_click_sound: AudioStreamPlayer2D = $Button_Click_Sound
 
 var players: Array[Node]
 
@@ -38,6 +40,7 @@ func _ready() -> void:
 func _show_main_menu():
 	main_menu_labels.visible = true
 	level_node.visible = false
+	options_node.visible = false
 
 
 func _notification(what):
@@ -82,9 +85,11 @@ func handle_tile_change(player, tile_map_pos):
 			
 		map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
 		TileGlowManager.spawn_paint_particles(cell_center, tile_map_pos, tile_index, self, false)
-		tile_coloring_sound.play()
+		if Options.is_effect_sound_on:
+			tile_coloring_sound.play()
 	else:
-		player_moving_sound.play()
+		if Options.is_effect_sound_on:
+			player_moving_sound.play()
 #func change_tile_map_cell_color(player):
 	#var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
 	#var cell_center = map.to_global(map.map_to_local(tile_map_pos))
@@ -131,7 +136,8 @@ func _spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vecto
 
 	camera.shake_camera()
 	spawn_paint_particles(spawn_position, splash_color)
-	player_colliding_sound.play()
+	if Options.is_effect_sound_on:
+		player_colliding_sound.play()
 
 func snap_to_grid(player: Player):
 	var tile_pos = map.local_to_map(map.to_local(player.global_position))
@@ -193,6 +199,7 @@ func _on_start_label_gui_input(event: InputEvent) -> void:
 
 func _on_quit_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 
 
@@ -209,5 +216,14 @@ func _on_levels_label_mouse_exited() -> void:
 
 func _on_levels_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
 		main_menu_labels.visible = false
 		level_node.visible = true
+		options_node.visible = false
+
+func _on_options_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		options_node.visible = true
+		main_menu_labels.visible = false
+		level_node.visible = false

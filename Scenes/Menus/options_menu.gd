@@ -1,0 +1,44 @@
+extends Node2D
+
+@onready var button_click_sound: AudioStreamPlayer2D = $Button_Click_Sound
+
+#SPRITES
+@onready var checked_out_collision: Sprite2D = $Options/Camera_Options/Shake_On_Collision_Color_Rect/Checked_Out_Collision
+@onready var checked_out_effects: Sprite2D = $Options/Sound_Options/Effects_Sound_Color_Rect/Checked_Out_Effects
+@onready var checked_out_beat: Sprite2D = $Options/Camera_Options/Shake_On_Beat_Color_Rect/Checked_Out_Beat
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_back_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		Signals.show_main_menu.emit()
+
+
+func _on_shake_on_beat_color_rect_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		Options.turn_on_off_camera_shake_beat(!Options.is_camera_shake_beat)
+		checked_out_beat.visible = Options.is_camera_shake_beat
+
+
+func _on_shake_on_collision_color_rect_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		Options.turn_on_off_camera_shake_collision(!Options.is_camera_shake_collision)
+		checked_out_collision.visible = Options.is_camera_shake_collision
+
+
+func _on_effects_sound_color_rect_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		Options.turn_on_off_effect_sounds(!Options.is_effect_sound_on)
+		checked_out_effects.visible = Options.is_effect_sound_on

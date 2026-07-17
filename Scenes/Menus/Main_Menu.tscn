@@ -21,6 +21,8 @@
 [ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="19_k4epq"]
 [ext_resource type="PackedScene" uid="uid://cgo0dc4g8nc6x" path="res://Scenes/Marker/Redirect_Area.tscn" id="20_ptidh"]
 [ext_resource type="PackedScene" uid="uid://dubvpdle6s8ct" path="res://Scenes/Menus/Levels_Menu.tscn" id="21_5j333"]
+[ext_resource type="PackedScene" uid="uid://b31jd8iv6h8ye" path="res://Scenes/Menus/Options_Menu.tscn" id="22_bvg8g"]
+[ext_resource type="AudioStream" uid="uid://ssudyeo67oxd" path="res://Sounds/Effect/Button_Pressed_Sound.wav" id="23_3jd6m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bc4i4"]
 texture = ExtResource("1_5jqb4")
@@ -340,8 +342,10 @@ offset_bottom = 617.0
 text = "Made with Godot Game Engine 4.7"
 
 [node name="No_Save_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
-offset_right = 500.0
-offset_bottom = 17.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 524.0
+offset_bottom = 33.0
 text = "*Current version does not have SAVE. All progress will be lost."
 
 [node name="Red" type="Sprite2D" parent="Main_Menu_Labels" unique_id=841769537]
@@ -357,9 +361,19 @@ visible = false
 
 [node name="LevelsMenu" parent="Level_Node" unique_id=345761145 instance=ExtResource("21_5j333")]
 
+[node name="Options_Node" type="Node2D" parent="." unique_id=2092483650]
+visible = false
+
+[node name="OptionsMenu" parent="Options_Node" unique_id=1393623055 instance=ExtResource("22_bvg8g")]
+
+[node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=529818725]
+stream = ExtResource("23_3jd6m")
+volume_db = 5.0
+
 [connection signal="gui_input" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_gui_input"]
 [connection signal="mouse_entered" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_entered"]
 [connection signal="mouse_exited" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_exited"]
+[connection signal="gui_input" from="Main_Menu_Labels/Options_Label" to="." method="_on_options_label_gui_input"]
 [connection signal="mouse_entered" from="Main_Menu_Labels/Options_Label" to="." method="_on_options_label_mouse_entered"]
 [connection signal="mouse_exited" from="Main_Menu_Labels/Options_Label" to="." method="_on_options_label_mouse_exited"]
 [connection signal="gui_input" from="Main_Menu_Labels/Quit_Label" to="." method="_on_quit_label_gui_input"]

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b802o3yurf5j4" path="res://Scenes/Menus/label.gd" id="2_eq01s"]
 [ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="3_hjbtq"]
 [ext_resource type="PackedScene" uid="uid://d1iuwr8j2jysv" path="res://Scenes/Levels/Level_Selection/Level_Selection.tscn" id="4_0w4ag"]
+[ext_resource type="AudioStream" uid="uid://ssudyeo67oxd" path="res://Sounds/Effect/Button_Pressed_Sound.wav" id="5_wkjug"]
 
 [node name="LevelsMenu" type="Node2D" unique_id=345761145]
 script = ExtResource("1_0w4ag")
@@ -68,6 +69,10 @@ level_number = 1
 layout_mode = 2
 stretch_mode = 0
 level_number = 2
+
+[node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=312971362]
+stream = ExtResource("5_wkjug")
+volume_db = 5.0
 
 [connection signal="gui_input" from="Back_Label" to="." method="_on_back_label_gui_input"]
 [connection signal="mouse_entered" from="Back_Label" to="Back_Label" method="_on_mouse_entered"]

@@ -39,5 +39,16 @@ visible = false
 position = Vector2(1046, 80)
 texture = ExtResource("3_hhtmc")
 
+[node name="Level_Number_Label" type="Label" parent="." unique_id=1591663325]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 16.0
+offset_right = 47.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 96
+text = "1"
+
 [connection signal="mouse_entered" from="ColorRect" to="." method="_on_color_rect_mouse_entered"]
 [connection signal="mouse_exited" from="ColorRect" to="." method="_on_color_rect_mouse_exited"]
