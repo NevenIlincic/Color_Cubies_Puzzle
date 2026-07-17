@@ -22,6 +22,7 @@ var is_colliding_with_player: bool = false
 #color
 @export var player_tile_id: int = 0;
 @export var splash_color: Color
+@export var available_tile_id_for_mix: Array[int]
 
 #particles
 @onready var move_trail: GPUParticles2D = $Move_Trail

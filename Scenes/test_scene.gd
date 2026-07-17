@@ -75,25 +75,32 @@ func change_tile_map_cell_color(player):
 	var current_alt_id = map.get_cell_alternative_tile(tile_map_pos)
 	
 	if player.global_position.distance_to(cell_center) < 10.0:
+		if player.current_tile_position == tile_map_pos:
+			return
 		if current_alt_id != player.player_tile_id:
-			TileGlowManager.spawn_paint_particles(cell_center, player.player_tile_id, self, false)
-			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), player.player_tile_id)
+			var tile_index = player.player_tile_id
+			if current_alt_id in player.available_tile_id_for_mix:
+				tile_index = current_alt_id + player.player_tile_id
+				
+			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
+			TileGlowManager.spawn_paint_particles(cell_center, tile_index, self, false)
+
+			player.current_tile_position = tile_map_pos	
 			tile_coloring_sound.play()
-			change_painted_cells_counters(tile_map_pos, current_alt_id, player)
+			change_painted_cells_counters(tile_map_pos, current_alt_id, tile_index)
 		else:
 			if player.current_tile_position != tile_map_pos:
 				player.current_tile_position = tile_map_pos
 				player_moving_sound.play()
 
-func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, player):
+func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, new_alt_id: int):
 	if required_painted_cells.has(tile_map_pos):
-		if required_painted_cells[tile_map_pos] == player.player_tile_id: #AKO JE ISPRAVNO OBOJEN IGRAC PRESAO PREKO POTREBNE CELIJE
+		if required_painted_cells[tile_map_pos] == new_alt_id: #AKO JE ISPRAVNO OBOJEN IGRAC PRESAO PREKO POTREBNE CELIJE
 			painted_cells_total += 1
 			check_is_level_completed()
 		else:
 			if required_painted_cells[tile_map_pos] == current_alt_id: #AKO JE POGRESNO OBOJEN IGRAC PRESAO PREKO ISPRAVNO OBOJENE CELIJE
 				painted_cells_total -= 1
-			
 	else:
 		wrong_painted_cells_total += 1
 	#print(painted_cells_total, " ", wrong_painted_cells_total)
@@ -122,7 +129,6 @@ func _spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 		
 		var start_tile = map.local_to_map(map.to_local(spawn_position))
 		map.set_cell(start_tile, 0, Vector2i(0, 0), new_player.player_tile_id)
-		last_colored_cell = start_tile
 		
 	camera.shake_camera()
 	spawn_paint_particles(spawn_position, splash_color)
