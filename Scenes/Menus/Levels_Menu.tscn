@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dubvpdle6s8ct"]
+
+[ext_resource type="Script" uid="uid://cggup5j0gbqim" path="res://Scenes/Menus/levels_menu.gd" id="1_0w4ag"]
+[ext_resource type="Script" uid="uid://b802o3yurf5j4" path="res://Scenes/Menus/label.gd" id="2_eq01s"]
+[ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="3_hjbtq"]
+[ext_resource type="PackedScene" uid="uid://d1iuwr8j2jysv" path="res://Scenes/Levels/Level_Selection/Level_Selection.tscn" id="4_0w4ag"]
+
+[node name="LevelsMenu" type="Node2D" unique_id=345761145]
+script = ExtResource("1_0w4ag")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=387799658]
+offset_left = -56.0
+offset_top = -120.0
+offset_right = 1168.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.1764706)
+
+[node name="Level_Label" type="Label" parent="." unique_id=1335204473]
+texture_filter = 1
+texture_repeat = 1
+offset_top = 48.0
+offset_right = 1152.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 64
+text = "LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back_Label" type="Label" parent="." unique_id=417904210]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 166.0
+offset_bottom = 112.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "BACK"
+script = ExtResource("2_eq01s")
+
+[node name="Label_Hover_Sound" type="AudioStreamPlayer2D" parent="." unique_id=186314877]
+stream = ExtResource("3_hjbtq")
+volume_db = 5.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=116975325]
+offset_left = 1.0
+offset_top = 144.0
+offset_right = 1117.0
+offset_bottom = 533.0
+offset_transform_enabled = true
+offset_transform_visual_only = false
+horizontal_scroll_mode = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer" unique_id=482564459]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -300)
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_visual_only = false
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Level_1" parent="ScrollContainer/VBoxContainer2" unique_id=567659410 instance=ExtResource("4_0w4ag")]
+layout_mode = 2
+level_number = 1
+
+[node name="Level_2" parent="ScrollContainer/VBoxContainer2" unique_id=818762227 instance=ExtResource("4_0w4ag")]
+layout_mode = 2
+stretch_mode = 0
+level_number = 2
+
+[connection signal="gui_input" from="Back_Label" to="." method="_on_back_label_gui_input"]
+[connection signal="mouse_entered" from="Back_Label" to="Back_Label" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Back_Label" to="Back_Label" method="_on_mouse_exited"]

@@ -5,12 +5,17 @@ extends Node2D
 @onready var wall_tile_map: TileMapLayer = $Wall_TileMap
 
 #LABELS
-@onready var start_label: Label = $Start_Label
-@onready var options_label: Label = $Options_Label
-@onready var quit_label: Label = $Quit_Label
+@onready var start_label: Label = $Main_Menu_Labels/Start_Label
+@onready var options_label: Label = $Main_Menu_Labels/Options_Label
+@onready var quit_label: Label = $Main_Menu_Labels/Quit_Label
+@onready var levels_label: Label = $Main_Menu_Labels/Levels_Label
 
 var random_generator: RandomNumberGenerator;
 var random_positions: Array[Vector2i] = []
+
+#MENU NODES
+@onready var main_menu_labels: Node2D = $Main_Menu_Labels
+@onready var level_node: Node2D = $Level_Node
 
 #SOUNDS
 @onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
@@ -28,9 +33,12 @@ func _ready() -> void:
 	BackgroundAudioManager.play_background_sound()
 	Signals.spawn_circle_glow.connect(on_beat_punch)
 	Signals.spawn_new_player.connect(spawn_new_player)
-	random_generator = RandomNumberGenerator.new()
-	for i in range(10):
-		random_positions.append(return_random_tile_pos())
+	Signals.show_main_menu.connect(_show_main_menu)
+
+func _show_main_menu():
+	main_menu_labels.visible = true
+	level_node.visible = false
+
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -186,3 +194,20 @@ func _on_start_label_gui_input(event: InputEvent) -> void:
 func _on_quit_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+
+
+func _on_levels_label_mouse_entered() -> void:
+	label_hover_sound.play()
+	var tween = create_tween()
+	tween.tween_property(levels_label, "scale", Vector2(1.2, 1.2), 0.2).set_trans(Tween.TRANS_BACK)
+
+
+func _on_levels_label_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.tween_property(levels_label, "scale", Vector2(1.0, 1.0), 0.2)
+
+
+func _on_levels_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		main_menu_labels.visible = false
+		level_node.visible = true

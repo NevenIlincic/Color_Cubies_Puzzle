@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://rae4hoja8pg2" path="res://Scenes/Marker/Stop_Area.tscn" id="18_k1a3l"]
 [ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="19_k4epq"]
 [ext_resource type="PackedScene" uid="uid://cgo0dc4g8nc6x" path="res://Scenes/Marker/Redirect_Area.tscn" id="20_ptidh"]
+[ext_resource type="PackedScene" uid="uid://dubvpdle6s8ct" path="res://Scenes/Menus/Levels_Menu.tscn" id="21_5j333"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bc4i4"]
 texture = ExtResource("1_5jqb4")
@@ -136,64 +137,11 @@ tile_set = SubResource("TileSet_k1a3l")
 position = Vector2(576, 320)
 script = ExtResource("7_c4y1p")
 
-[node name="Title" type="Label" parent="." unique_id=1643311708]
-texture_filter = 1
-texture_repeat = 1
-offset_left = 280.0
-offset_top = 120.0
-offset_right = 864.0
-offset_bottom = 217.0
-theme_override_font_sizes/font_size = 96
-text = "COLOR CUBIES"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Red" type="Sprite2D" parent="." unique_id=841769537]
-position = Vector2(360, 152)
-texture = ExtResource("9_s1bot")
-
-[node name="Blue" type="Sprite2D" parent="." unique_id=426577414]
-position = Vector2(464, 152)
-texture = ExtResource("10_juacl")
-
 [node name="Wall_TileMap" type="TileMapLayer" parent="." unique_id=1622818620]
 texture_filter = 1
 texture_repeat = 1
 tile_map_data = PackedByteArray("AAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAUAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAANAAkAAQAAAAAAAAANAAMAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_5j333")
-
-[node name="Start_Label" type="Label" parent="." unique_id=1138379336]
-texture_filter = 1
-texture_repeat = 1
-offset_left = 448.0
-offset_top = 264.0
-offset_right = 625.0
-offset_bottom = 328.0
-mouse_filter = 0
-theme_override_font_sizes/font_size = 64
-text = "START"
-
-[node name="Options_Label" type="Label" parent="." unique_id=533693409]
-texture_filter = 1
-texture_repeat = 1
-offset_left = 448.0
-offset_top = 328.0
-offset_right = 700.0
-offset_bottom = 392.0
-mouse_filter = 0
-theme_override_font_sizes/font_size = 64
-text = "OPTIONS"
-
-[node name="Quit_Label" type="Label" parent="." unique_id=901919139]
-texture_filter = 1
-texture_repeat = 1
-offset_left = 448.0
-offset_top = 392.0
-offset_right = 586.0
-offset_bottom = 456.0
-mouse_filter = 0
-theme_override_font_sizes/font_size = 64
-text = "QUIT"
 
 [node name="Tile_Coloring_Sound" type="AudioStreamPlayer2D" parent="." unique_id=114641217]
 stream = ExtResource("11_li0tr")
@@ -315,16 +263,74 @@ is_up_available = false
 position = Vector2(352, 608)
 is_down_available = false
 
-[node name="Made_By_Label" type="Label" parent="." unique_id=1249256487]
+[node name="Main_Menu_Labels" type="Node2D" parent="." unique_id=1189593482]
+
+[node name="Title" type="Label" parent="Main_Menu_Labels" unique_id=1643311708]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 280.0
+offset_top = 120.0
+offset_right = 864.0
+offset_bottom = 217.0
+theme_override_font_sizes/font_size = 96
+text = "COLOR CUBIES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start_Label" type="Label" parent="Main_Menu_Labels" unique_id=1138379336]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 256.0
+offset_right = 625.0
+offset_bottom = 320.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "START"
+
+[node name="Options_Label" type="Label" parent="Main_Menu_Labels" unique_id=533693409]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 384.0
+offset_right = 700.0
+offset_bottom = 448.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "OPTIONS"
+
+[node name="Quit_Label" type="Label" parent="Main_Menu_Labels" unique_id=901919139]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 448.0
+offset_right = 586.0
+offset_bottom = 512.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+
+[node name="Levels_Label" type="Label" parent="Main_Menu_Labels" unique_id=878221621]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 384.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "LEVELS"
+
+[node name="Made_By_Label" type="Label" parent="Main_Menu_Labels" unique_id=1249256487]
 texture_filter = 1
 texture_repeat = 1
 offset_left = 24.0
 offset_top = 600.0
-offset_right = 192.0
+offset_right = 299.0
 offset_bottom = 617.0
 text = "Made by Neven Ilinčić (Alpha v1.0.0)"
 
-[node name="Made_With_Label" type="Label" parent="." unique_id=1361034838]
+[node name="Made_With_Label" type="Label" parent="Main_Menu_Labels" unique_id=1361034838]
 texture_filter = 1
 texture_repeat = 1
 offset_left = 864.0
@@ -333,11 +339,32 @@ offset_right = 1124.0
 offset_bottom = 617.0
 text = "Made with Godot Game Engine 4.7"
 
-[connection signal="gui_input" from="Start_Label" to="." method="_on_start_label_gui_input"]
-[connection signal="mouse_entered" from="Start_Label" to="." method="_on_start_label_mouse_entered"]
-[connection signal="mouse_exited" from="Start_Label" to="." method="_on_start_label_mouse_exited"]
-[connection signal="mouse_entered" from="Options_Label" to="." method="_on_options_label_mouse_entered"]
-[connection signal="mouse_exited" from="Options_Label" to="." method="_on_options_label_mouse_exited"]
-[connection signal="gui_input" from="Quit_Label" to="." method="_on_quit_label_gui_input"]
-[connection signal="mouse_entered" from="Quit_Label" to="." method="_on_quit_label_mouse_entered"]
-[connection signal="mouse_exited" from="Quit_Label" to="." method="_on_quit_label_mouse_exited"]
+[node name="No_Save_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
+offset_right = 500.0
+offset_bottom = 17.0
+text = "*Current version does not have SAVE. All progress will be lost."
+
+[node name="Red" type="Sprite2D" parent="Main_Menu_Labels" unique_id=841769537]
+position = Vector2(360, 152)
+texture = ExtResource("9_s1bot")
+
+[node name="Blue" type="Sprite2D" parent="Main_Menu_Labels" unique_id=426577414]
+position = Vector2(464, 152)
+texture = ExtResource("10_juacl")
+
+[node name="Level_Node" type="Node2D" parent="." unique_id=1561802469]
+visible = false
+
+[node name="LevelsMenu" parent="Level_Node" unique_id=345761145 instance=ExtResource("21_5j333")]
+
+[connection signal="gui_input" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_gui_input"]
+[connection signal="mouse_entered" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_entered"]
+[connection signal="mouse_exited" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_exited"]
+[connection signal="mouse_entered" from="Main_Menu_Labels/Options_Label" to="." method="_on_options_label_mouse_entered"]
+[connection signal="mouse_exited" from="Main_Menu_Labels/Options_Label" to="." method="_on_options_label_mouse_exited"]
+[connection signal="gui_input" from="Main_Menu_Labels/Quit_Label" to="." method="_on_quit_label_gui_input"]
+[connection signal="mouse_entered" from="Main_Menu_Labels/Quit_Label" to="." method="_on_quit_label_mouse_entered"]
+[connection signal="mouse_exited" from="Main_Menu_Labels/Quit_Label" to="." method="_on_quit_label_mouse_exited"]
+[connection signal="gui_input" from="Main_Menu_Labels/Levels_Label" to="." method="_on_levels_label_gui_input"]
+[connection signal="mouse_entered" from="Main_Menu_Labels/Levels_Label" to="." method="_on_levels_label_mouse_entered"]
+[connection signal="mouse_exited" from="Main_Menu_Labels/Levels_Label" to="." method="_on_levels_label_mouse_exited"]

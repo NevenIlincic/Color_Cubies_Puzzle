@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d1iuwr8j2jysv"]
+
+[ext_resource type="Texture2D" uid="uid://bnj344xe86uc4" path="res://Sprites/Levels_Required/Screenshot 2026-07-17 132557.png" id="1_12h0s"]
+[ext_resource type="Script" uid="uid://bnviebp7anwxx" path="res://Scenes/Levels/Level_Selection/level_selection.gd" id="2_5hk7m"]
+[ext_resource type="Texture2D" uid="uid://cdske4hsc3r32" path="res://Sprites/Signs/Locked.png" id="2_h15kh"]
+[ext_resource type="Texture2D" uid="uid://onqf6ov5bq26" path="res://Sprites/Signs/Completed.png" id="3_hhtmc"]
+
+[node name="Level_Selection" type="TextureButton" unique_id=686126308]
+z_index = 1
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_12h0s")
+script = ExtResource("2_5hk7m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1262515725]
+z_index = -1
+layout_mode = 0
+offset_left = -10.0
+offset_top = -14.0
+offset_right = 1166.0
+offset_bottom = 644.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=2063146878]
+visible = false
+layout_mode = 0
+offset_left = -10.0
+offset_top = -14.0
+offset_right = 1166.0
+offset_bottom = 644.0
+color = Color(0.41618752, 0.41618752, 0.41618752, 0.7294118)
+
+[node name="Locked" type="Sprite2D" parent="." unique_id=178453116]
+visible = false
+position = Vector2(1050.0001, 112.00001)
+scale = Vector2(1.0881696, 1.0334824)
+texture = ExtResource("2_h15kh")
+
+[node name="Completed" type="Sprite2D" parent="." unique_id=304942857]
+visible = false
+position = Vector2(1046, 80)
+texture = ExtResource("3_hhtmc")
+
+[connection signal="mouse_entered" from="ColorRect" to="." method="_on_color_rect_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect" to="." method="_on_color_rect_mouse_exited"]
