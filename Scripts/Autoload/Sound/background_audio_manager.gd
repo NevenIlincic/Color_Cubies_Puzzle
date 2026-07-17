@@ -9,7 +9,7 @@ var index: int = 0
 
 func _ready() -> void:
 	finished.connect(_on_finished)
-	music_array = [BACKGROUND_SOUND_1, KADA_SU_TE_VIDELE, GDE_SMO_MOJE_MILO]
+	music_array = [KADA_SU_TE_VIDELE, GDE_SMO_MOJE_MILO]
 
 func play_background_sound():
 	bus = "Background"

@@ -97,11 +97,10 @@ func change_tile_map_cell_color(player):
 				tile_index = current_alt_id + player.player_tile_id
 				
 			map.set_cell(tile_map_pos, 0, Vector2i(0, 0), tile_index)
-			TileGlowManager.spawn_paint_particles(cell_center, tile_index, self, false)
+			TileGlowManager.spawn_paint_particles(cell_center, tile_map_pos, tile_index, self, false)
 
 			player.current_tile_position = tile_map_pos
 			tile_coloring_sound.play()
-			change_painted_cells_counters(tile_map_pos, current_alt_id, tile_index)
 		else:
 			if player.current_tile_position != tile_map_pos:
 				player.current_tile_position = tile_map_pos
@@ -123,14 +122,14 @@ func check_is_level_completed():
 	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):
 		print("PRESAO!")
 
-func spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
-	call_deferred("_spawn_new_player", tile_id_1, tile_id_2, spawn_position)
+func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
+	call_deferred("_spawn_new_player", player_1, player_2, spawn_position)
 
-func _spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
-	var tile_id_sum: int = tile_id_1 + tile_id_2
+func _spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
 	var has_item: bool = false
 	var splash_color = Color.WHITE
-	if PlayerManager.colors_info.has(tile_id_sum):
+	if player_2.player_tile_id in player_1.available_tile_id_for_mix:
+		var tile_id_sum: int = player_1.player_tile_id + player_2.player_tile_id
 		has_item = true
 		var new_player: Player = PlayerManager.colors_info[tile_id_sum].instantiate()
 		add_child(new_player)
@@ -143,11 +142,12 @@ func _spawn_new_player(tile_id_1: int, tile_id_2: int, spawn_position: Vector2):
 		var start_tile = map.local_to_map(map.to_local(spawn_position))
 		var cell_center = map.to_global(map.map_to_local(start_tile))
 		map.set_cell(start_tile, 0, Vector2i(0, 0), new_player.player_tile_id)
-		TileGlowManager.spawn_paint_particles(cell_center, new_player.player_tile_id, self, false)
+		TileGlowManager.spawn_paint_particles(cell_center, start_tile, new_player.player_tile_id, self, false)
 
 	camera.shake_camera()
 	spawn_paint_particles(spawn_position, splash_color)
 	player_colliding_sound.play()
+
 
 func snap_to_grid(player: Player):
 	var tile_pos = map.local_to_map(map.to_local(player.global_position))

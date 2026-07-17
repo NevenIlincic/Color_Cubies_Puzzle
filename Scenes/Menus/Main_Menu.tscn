@@ -1,0 +1,343 @@
+[gd_scene format=4 uid="uid://duvr1du47wafb"]
+
+[ext_resource type="Script" uid="uid://toedve1xc5u6" path="res://Scenes/Menus/main_menu.gd" id="1_1ojwa"]
+[ext_resource type="Texture2D" uid="uid://bqgxymjkpx85b" path="res://Sprites/Tiles/Regular_64x64.png" id="1_5jqb4"]
+[ext_resource type="Texture2D" uid="uid://cb20wf0x7wyaa" path="res://Sprites/Tiles/Wall.png" id="2_c4y1p"]
+[ext_resource type="Texture2D" uid="uid://cy517ytmlxt0o" path="res://Sprites/Tiles/Wall_Rotated_1.png" id="3_1ojwa"]
+[ext_resource type="Texture2D" uid="uid://dofg0jv2xqn2" path="res://Sprites/Tiles/Wall_Rotated_2.png" id="4_5ajv1"]
+[ext_resource type="Texture2D" uid="uid://pojfce2xfa16" path="res://Sprites/Tiles/Wall_Rotated_3.png" id="5_s1bot"]
+[ext_resource type="Texture2D" uid="uid://cknxi8l2tgpi4" path="res://Sprites/Tiles/Wall_Rotated_4.png" id="6_juacl"]
+[ext_resource type="Script" uid="uid://efquh618gl1r" path="res://Scenes/camera.gd" id="7_c4y1p"]
+[ext_resource type="Texture2D" uid="uid://dw7btrt3r0ogf" path="res://Sprites/Cubies/red.png" id="9_s1bot"]
+[ext_resource type="Texture2D" uid="uid://b2k64d7jvxp0t" path="res://Sprites/Cubies/blue.png" id="10_juacl"]
+[ext_resource type="AudioStream" uid="uid://dce4t4h5rfh7v" path="res://Sounds/Player/Tile_Coloring_Sound.wav" id="11_li0tr"]
+[ext_resource type="AudioStream" uid="uid://cwkdc838i87ug" path="res://Sounds/Player/Player_Colliding_Sound.wav" id="12_68qe0"]
+[ext_resource type="AudioStream" uid="uid://delc2pnidpdru" path="res://Sounds/Player/Player_Moving.wav" id="13_l8nuj"]
+[ext_resource type="PackedScene" uid="uid://o133d2t4b4pp" path="res://Scenes/Player/Player_Orange.tscn" id="14_68qe0"]
+[ext_resource type="PackedScene" uid="uid://c2mek5gbfnwed" path="res://Scenes/Player/Player_Purple.tscn" id="15_ao7cs"]
+[ext_resource type="PackedScene" uid="uid://d3n8owokoc880" path="res://Scenes/Player/Player_Green.tscn" id="16_k1a3l"]
+[ext_resource type="PackedScene" uid="uid://cu1cmfwx4dtap" path="res://Scenes/Player/Player_Red.tscn" id="17_k4epq"]
+[ext_resource type="PackedScene" uid="uid://rae4hoja8pg2" path="res://Scenes/Marker/Stop_Area.tscn" id="18_k1a3l"]
+[ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="19_k4epq"]
+[ext_resource type="PackedScene" uid="uid://cgo0dc4g8nc6x" path="res://Scenes/Marker/Redirect_Area.tscn" id="20_ptidh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bc4i4"]
+texture = ExtResource("1_5jqb4")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 7
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/modulate = Color(1, 0.028124988, 0.028124988, 1)
+0:0/2 = 2
+0:0/2/modulate = Color(0.011874989, 0.38712487, 0.95, 1)
+0:0/3 = 3
+0:0/3/modulate = Color(0.74292094, 0.02062498, 0.825, 1)
+0:0/4 = 4
+0:0/4/modulate = Color(1, 1, 0, 1)
+0:0/5 = 5
+0:0/5/modulate = Color(1, 0.6, 0, 1)
+0:0/6 = 6
+0:0/6/modulate = Color(0, 1, 0.099999905, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_li0tr"]
+texture = ExtResource("2_c4y1p")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 2
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/modulate = Color(5.456, 4.999, 4.999, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_68qe0"]
+texture = ExtResource("3_1ojwa")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l8nuj"]
+texture = ExtResource("4_5ajv1")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao2u5"]
+texture = ExtResource("5_s1bot")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao7cs"]
+texture = ExtResource("6_juacl")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_k1a3l"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_bc4i4")
+sources/1 = SubResource("TileSetAtlasSource_li0tr")
+sources/2 = SubResource("TileSetAtlasSource_68qe0")
+sources/3 = SubResource("TileSetAtlasSource_l8nuj")
+sources/4 = SubResource("TileSetAtlasSource_ao2u5")
+sources/5 = SubResource("TileSetAtlasSource_ao7cs")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1bot"]
+texture = ExtResource("2_c4y1p")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 2
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/modulate = Color(5.455728, 5.455728, 5.455728, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_juacl"]
+texture = ExtResource("3_1ojwa")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k1a3l"]
+texture = ExtResource("4_5ajv1")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4epq"]
+texture = ExtResource("5_s1bot")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ptidh"]
+texture = ExtResource("6_juacl")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_5j333"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_s1bot")
+sources/1 = SubResource("TileSetAtlasSource_juacl")
+sources/2 = SubResource("TileSetAtlasSource_k1a3l")
+sources/3 = SubResource("TileSetAtlasSource_k4epq")
+sources/4 = SubResource("TileSetAtlasSource_ptidh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ao7cs"]
+size = Vector2(260, 674)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1a3l"]
+size = Vector2(224, 680)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4epq"]
+size = Vector2(1224, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ptidh"]
+size = Vector2(1384, 96)
+
+[node name="MainMenu" type="Node2D" unique_id=180495047]
+script = ExtResource("1_1ojwa")
+
+[node name="Map" type="TileMapLayer" parent="." unique_id=949979250]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAABgABAAEAAAAAAAAABAACAAEAAAAAAAAABAADAAEAAAAAAAAABAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAABAAPAAEAAAAAAAAABAAQAAEAAAAAAAAABAAQAAIAAAAAAAAABAAPAAIAAAAAAAAABAAOAAIAAAAAAAAABAANAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAIAAAAAAAAABAACAAIAAAAAAAAABAABAAIAAAAAAAAABAAAAAIAAAAAAAAABgAAAAMAAAAAAAAABgABAAMAAAAAAAAABAACAAMAAAAAAAAABAADAAMAAAAAAAAABAAEAAMAAAAAAAAAAAAOAAMAAAAAAAAABAAPAAMAAAAAAAAABAAQAAMAAAAAAAAABAAQAAQAAAAAAAAAAQAPAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAEAAQAAAAAAAAAAwADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAABAAQAAAAAAAAAAQAAAAQAAAAAAAAAAQAAAAUAAAAAAAAAAQABAAUAAAAAAAAAAQACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAwAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAQAQAAYAAAAAAAAAAQAPAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAEAAYAAAAAAAAAAwADAAYAAAAAAAAAAAACAAYAAAAAAAAAAAABAAYAAAAAAAAAAQAAAAYAAAAAAAAAAQAAAAcAAAAAAAAAAQABAAcAAAAAAAAAAQACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAwAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAQAQAAgAAAAAAAAABQAPAAgAAAAAAAAABQAOAAgAAAAAAAAABQANAAgAAAAAAAAABQAMAAgAAAAAAAAABQALAAgAAAAAAAAABQAKAAgAAAAAAAAABQAJAAgAAAAAAAAABQAIAAgAAAAAAAAABQAHAAgAAAAAAAAABQAGAAgAAAAAAAAABQAFAAgAAAAAAAAABQAEAAgAAAAAAAAABQADAAgAAAAAAAAABQACAAgAAAAAAAAABQABAAgAAAAAAAAABQAAAAgAAAAAAAAABQAAAAAAAAAAAAAABgABAAAAAAAAAAAABgACAAAAAAAAAAAABgADAAAAAAAAAAAABgAEAAAAAAAAAAAABgAFAAAAAAAAAAAABgAGAAAAAAAAAAAABgAHAAAAAAAAAAAABgAIAAAAAAAAAAAABgAJAAAAAAAAAAAABgAKAAAAAAAAAAAABgALAAAAAAAAAAAABgAMAAAAAAAAAAAABgANAAAAAAAAAAAABgAOAAAAAAAAAAAABgAPAAAAAAAAAAAABgAQAAAAAAAAAAAABgARAAAAAAAAAAAABgARAAEAAAAAAAAABgARAAIAAAAAAAAABgARAAMAAAAAAAAABgARAAQAAAAAAAAAAQARAAUAAAAAAAAAAQARAAYAAAAAAAAAAQARAAcAAAAAAAAAAQARAAgAAAAAAAAABQARAAkAAAAAAAAAAgAQAAkAAAAAAAAAAgAPAAkAAAAAAAAAAgAOAAkAAAAAAAAAAgANAAkAAAAAAAAAAgAMAAkAAAAAAAAAAgALAAkAAAAAAAAAAgAKAAkAAAAAAAAAAgAJAAkAAAAAAAAAAgAIAAkAAAAAAAAAAgAHAAkAAAAAAAAAAgAGAAkAAAAAAAAAAgAFAAkAAAAAAAAAAgAEAAkAAAAAAAAAAgADAAkAAAAAAAAAAgACAAkAAAAAAAAAAgABAAkAAAAAAAAAAgAAAAkAAAAAAAAAAgAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAQAAAAAAAAAAwAKAAQAAAAAAAAAAwALAAQAAAAAAAAAAwAMAAQAAAAAAAAAAwANAAQAAAAAAAAAAwANAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAANAAUAAAAAAAAAAwAMAAUAAAAAAAAAAwALAAUAAAAAAAAAAwAKAAUAAAAAAAAAAwAJAAUAAAAAAAAAAwAIAAUAAAAAAAAAAwAHAAUAAAAAAAAAAwAGAAUAAAAAAAAAAwAFAAUAAAAAAAAAAwAIAAQAAAAAAAAAAwAHAAQAAAAAAAAAAwAGAAQAAAAAAAAAAwAFAAQAAAAAAAAAAwAFAAYAAAAAAAAAAwAGAAYAAAAAAAAAAwAHAAYAAAAAAAAAAwAIAAYAAAAAAAAAAwAJAAYAAAAAAAAAAwAKAAYAAAAAAAAAAwALAAYAAAAAAAAAAwAMAAYAAAAAAAAAAwANAAYAAAAAAAAAAwANAAcAAAAAAAAAAwAMAAcAAAAAAAAAAwALAAcAAAAAAAAAAwAKAAcAAAAAAAAAAwAJAAcAAAAAAAAAAwAIAAcAAAAAAAAAAwAHAAcAAAAAAAAAAwAGAAcAAAAAAAAAAwAFAAcAAAAAAAAAAwA=")
+tile_set = SubResource("TileSet_k1a3l")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1707950567]
+position = Vector2(576, 320)
+script = ExtResource("7_c4y1p")
+
+[node name="Title" type="Label" parent="." unique_id=1643311708]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 280.0
+offset_top = 120.0
+offset_right = 864.0
+offset_bottom = 217.0
+theme_override_font_sizes/font_size = 96
+text = "COLOR CUBIES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Red" type="Sprite2D" parent="." unique_id=841769537]
+position = Vector2(360, 152)
+texture = ExtResource("9_s1bot")
+
+[node name="Blue" type="Sprite2D" parent="." unique_id=426577414]
+position = Vector2(464, 152)
+texture = ExtResource("10_juacl")
+
+[node name="Wall_TileMap" type="TileMapLayer" parent="." unique_id=1622818620]
+texture_filter = 1
+texture_repeat = 1
+tile_map_data = PackedByteArray("AAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAUAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAANAAkAAQAAAAAAAAANAAMAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_5j333")
+
+[node name="Start_Label" type="Label" parent="." unique_id=1138379336]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 264.0
+offset_right = 625.0
+offset_bottom = 328.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "START"
+
+[node name="Options_Label" type="Label" parent="." unique_id=533693409]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 328.0
+offset_right = 700.0
+offset_bottom = 392.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "OPTIONS"
+
+[node name="Quit_Label" type="Label" parent="." unique_id=901919139]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 448.0
+offset_top = 392.0
+offset_right = 586.0
+offset_bottom = 456.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+
+[node name="Tile_Coloring_Sound" type="AudioStreamPlayer2D" parent="." unique_id=114641217]
+stream = ExtResource("11_li0tr")
+volume_db = 15.0
+
+[node name="Player_Colliding_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1813903899]
+stream = ExtResource("12_68qe0")
+volume_db = 10.0
+
+[node name="Player_Moving_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1117439436]
+stream = ExtResource("13_l8nuj")
+volume_db = 10.0
+
+[node name="Player" parent="." unique_id=1139412179 instance=ExtResource("14_68qe0")]
+position = Vector2(352, 416)
+
+[node name="Player2" parent="." unique_id=1399413738 instance=ExtResource("15_ao7cs")]
+position = Vector2(1120, 608)
+
+[node name="Player3" parent="." unique_id=601637728 instance=ExtResource("16_k1a3l")]
+position = Vector2(800, 32)
+
+[node name="Player4" parent="." unique_id=1038275175 instance=ExtResource("17_k4epq")]
+position = Vector2(32, 608)
+
+[node name="Left_Wall" type="Area2D" parent="." unique_id=1856973104 groups=["wall_hitbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left_Wall" unique_id=1981224505]
+position = Vector2(-134, 320)
+shape = SubResource("RectangleShape2D_ao7cs")
+
+[node name="Right_Wall" type="Area2D" parent="." unique_id=1787308168 groups=["wall_hitbox"]]
+position = Vector2(1184, 352)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right_Wall" unique_id=1705140647]
+position = Vector2(80, -16)
+shape = SubResource("RectangleShape2D_k1a3l")
+
+[node name="Top_Wall" type="Area2D" parent="." unique_id=361988878 groups=["wall_hitbox"]]
+position = Vector2(584, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top_Wall" unique_id=673951802]
+position = Vector2(24, -40)
+shape = SubResource("RectangleShape2D_k4epq")
+
+[node name="Down_Wall" type="Area2D" parent="." unique_id=248035602 groups=["wall_hitbox"]]
+position = Vector2(608, 672)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down_Wall" unique_id=669942078]
+position = Vector2(36, 24)
+shape = SubResource("RectangleShape2D_ptidh")
+
+[node name="Stop_Area" parent="." unique_id=235256941 instance=ExtResource("18_k1a3l")]
+position = Vector2(32, 608)
+is_down_available = false
+is_left_available = false
+
+[node name="Stop_Area2" parent="." unique_id=871912882 instance=ExtResource("18_k1a3l")]
+position = Vector2(1120, 608)
+is_down_available = false
+is_right_available = false
+
+[node name="Stop_Area3" parent="." unique_id=1225667611 instance=ExtResource("18_k1a3l")]
+position = Vector2(32, 32)
+is_up_available = false
+is_left_available = false
+
+[node name="Stop_Area4" parent="." unique_id=248664847 instance=ExtResource("18_k1a3l")]
+position = Vector2(1120, 32)
+is_up_available = false
+is_right_available = false
+
+[node name="Stop_Area5" parent="." unique_id=353541791 instance=ExtResource("18_k1a3l")]
+position = Vector2(288, 32)
+is_up_available = false
+
+[node name="Stop_Area6" parent="." unique_id=126648313 instance=ExtResource("18_k1a3l")]
+position = Vector2(32, 224)
+is_left_available = false
+
+[node name="Stop_Area7" parent="." unique_id=1273289131 instance=ExtResource("18_k1a3l")]
+position = Vector2(288, 608)
+is_down_available = false
+
+[node name="Stop_Area9" parent="." unique_id=2011378873 instance=ExtResource("18_k1a3l")]
+position = Vector2(288, 416)
+is_left_available = false
+
+[node name="Stop_Area10" parent="." unique_id=755493590 instance=ExtResource("18_k1a3l")]
+position = Vector2(864, 416)
+is_right_available = false
+
+[node name="Label_Hover_Sound" type="AudioStreamPlayer2D" parent="." unique_id=314543991]
+stream = ExtResource("19_k4epq")
+volume_db = 5.0
+
+[node name="Stop_Area11" parent="." unique_id=1711823334 instance=ExtResource("18_k1a3l")]
+position = Vector2(800, 608)
+is_down_available = false
+is_right_available = false
+
+[node name="Stop_Area12" parent="." unique_id=2061942647 instance=ExtResource("18_k1a3l")]
+position = Vector2(800, 32)
+is_up_available = false
+
+[node name="Redirect_Area" parent="." unique_id=524859982 instance=ExtResource("20_ptidh")]
+position = Vector2(864, 608)
+redirect_rotation = "BOTTOM_LEFT"
+
+[node name="Redirect_Area2" parent="." unique_id=1738668809 instance=ExtResource("20_ptidh")]
+position = Vector2(864, 224)
+redirect_rotation = "TOP_RIGHT"
+
+[node name="Stop_Area8" parent="." unique_id=1626894217 instance=ExtResource("18_k1a3l")]
+position = Vector2(352, 32)
+is_up_available = false
+
+[node name="Stop_Area13" parent="." unique_id=356010195 instance=ExtResource("18_k1a3l")]
+position = Vector2(352, 608)
+is_down_available = false
+
+[node name="Made_By_Label" type="Label" parent="." unique_id=1249256487]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 24.0
+offset_top = 600.0
+offset_right = 192.0
+offset_bottom = 617.0
+text = "Made by Neven Ilinčić (Alpha v1.0.0)"
+
+[node name="Made_With_Label" type="Label" parent="." unique_id=1361034838]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 864.0
+offset_top = 600.0
+offset_right = 1124.0
+offset_bottom = 617.0
+text = "Made with Godot Game Engine 4.7"
+
+[connection signal="gui_input" from="Start_Label" to="." method="_on_start_label_gui_input"]
+[connection signal="mouse_entered" from="Start_Label" to="." method="_on_start_label_mouse_entered"]
+[connection signal="mouse_exited" from="Start_Label" to="." method="_on_start_label_mouse_exited"]
+[connection signal="mouse_entered" from="Options_Label" to="." method="_on_options_label_mouse_entered"]
+[connection signal="mouse_exited" from="Options_Label" to="." method="_on_options_label_mouse_exited"]
+[connection signal="gui_input" from="Quit_Label" to="." method="_on_quit_label_gui_input"]
+[connection signal="mouse_entered" from="Quit_Label" to="." method="_on_quit_label_mouse_entered"]
+[connection signal="mouse_exited" from="Quit_Label" to="." method="_on_quit_label_mouse_exited"]

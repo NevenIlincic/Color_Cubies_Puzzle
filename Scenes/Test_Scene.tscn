@@ -78,7 +78,7 @@ sources/3 = SubResource("TileSetAtlasSource_w2bir")
 sources/4 = SubResource("TileSetAtlasSource_nfmrh")
 sources/5 = SubResource("TileSetAtlasSource_7tbrw")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ltieu"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2r4x"]
 texture = ExtResource("3_8c5ma")
 texture_region_size = Vector2i(64, 64)
 0:0/next_alternative_id = 2
@@ -86,33 +86,33 @@ texture_region_size = Vector2i(64, 64)
 0:0/1 = 1
 0:0/1/modulate = Color(5.455728, 5.455728, 5.455728, 1)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tq75k"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nja13"]
 texture = ExtResource("4_tq75k")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3vrl3"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s8unp"]
 texture = ExtResource("5_3vrl3")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6uspl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3y4ie"]
 texture = ExtResource("6_6uspl")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_513u8"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3xug"]
 texture = ExtResource("7_513u8")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_8c5ma"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_ltieu")
-sources/1 = SubResource("TileSetAtlasSource_tq75k")
-sources/2 = SubResource("TileSetAtlasSource_3vrl3")
-sources/3 = SubResource("TileSetAtlasSource_6uspl")
-sources/4 = SubResource("TileSetAtlasSource_513u8")
+sources/0 = SubResource("TileSetAtlasSource_q2r4x")
+sources/1 = SubResource("TileSetAtlasSource_nja13")
+sources/2 = SubResource("TileSetAtlasSource_s8unp")
+sources/3 = SubResource("TileSetAtlasSource_3y4ie")
+sources/4 = SubResource("TileSetAtlasSource_l3xug")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
 size = Vector2(260, 674)

@@ -89,7 +89,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 
 		var other_player: Player = area.get_parent()
 		other_player.is_colliding_with_player = true
-		Signals.spawn_new_player.emit(player_tile_id, other_player.player_tile_id, global_position)
+		Signals.spawn_new_player.emit(self, other_player, global_position)
 		queue_free()
 		other_player.queue_free()
 

@@ -29,8 +29,13 @@ BackgroundAudioManager="*uid://lrv1lgvda73x"
 [display]
 
 window/size/viewport_height=640
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="uid://3w2loa4ljacx"
 
 [input]
 

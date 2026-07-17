@@ -6,6 +6,8 @@ const CIRCLE_GLOW = preload("uid://btk5m68r4nyvp")
 
 var circle_glow_pool: Array[CircleGlowEffect]
 
+var active_cell_effects: Dictionary = {}
+
 var cubie_colors: Dictionary = {
 	-1: Color.WHITE,
 	1: Color("ff3e3eff"),
@@ -15,7 +17,7 @@ var cubie_colors: Dictionary = {
 	5: Color("ff9900"),
 	6: Color("2afa3fff")	
 }
-func get_particle_from_pool(current_level: Level) -> TileGlowEffect:
+func get_particle_from_pool(current_level) -> TileGlowEffect:
 	for p in particle_pool:
 		if not p.emitting:
 			return p
@@ -35,12 +37,21 @@ func get_circle_glow_from_pool(current_level: Level) -> CircleGlowEffect:
 	particle_pool.append(new_p)
 	return new_p
 
-func spawn_paint_particles(pos: Vector2, player_tile_id: int, current_level: Level, is_one_shot: bool):
+func spawn_paint_particles(pos: Vector2, tile_map_pos: Vector2i, player_tile_id: int, current_level, is_one_shot: bool):
+	if active_cell_effects.has(tile_map_pos):
+		var existing_effect: TileGlowEffect = active_cell_effects[tile_map_pos]
+		existing_effect.process_material.color = cubie_colors[player_tile_id]
+		return
+	
 	var p: TileGlowEffect = get_particle_from_pool(current_level)
 	p.global_position = pos
-	p.process_material.set("color", cubie_colors[player_tile_id])
+	if p.process_material is ParticleProcessMaterial:
+		p.process_material.color = cubie_colors[player_tile_id]
+	#p.process_material.set("color", cubie_colors[player_tile_id])
 	p.play_effect()
 	p.one_shot = is_one_shot
+	
+	active_cell_effects[tile_map_pos] = p
 
 func spawn_circle_glow_effect(pos: Vector2, current_level: Level):
 	var p: CircleGlowEffect = get_circle_glow_from_pool(current_level)
