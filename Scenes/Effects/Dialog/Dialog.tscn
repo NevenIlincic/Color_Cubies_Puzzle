@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c1bhq5fm64jg7"]
+
+[ext_resource type="Script" uid="uid://cay6blow70njh" path="res://Scenes/Effects/Dialog/dialog.gd" id="1_s3ax0"]
+[ext_resource type="AudioStream" uid="uid://bjf2n3agnewpi" path="res://Sounds/Effect/Dialog_Text_Change.wav" id="2_ayqp3"]
+
+[sub_resource type="Animation" id="Animation_n4yug"]
+resource_name = "Dialog_Animation"
+
+[sub_resource type="Animation" id="Animation_s3ax0"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3ax0"]
+_data = {
+&"Dialog_Animation": SubResource("Animation_n4yug"),
+&"RESET": SubResource("Animation_s3ax0")
+}
+
+[node name="Dialog" type="Node2D" unique_id=1579678240]
+script = ExtResource("1_s3ax0")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=28841222]
+texture_filter = 1
+texture_repeat = 1
+offset_left = -6.0
+offset_top = 5.0
+offset_right = 1153.0
+offset_bottom = 104.0
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Welcome to Color Cubies. Move your cubies by using [wave amp=30.0 freq=5.0]WASD[/wave]. When cubie stops, you can move it again."
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RichTextLabel" unique_id=198390970]
+libraries/ = SubResource("AnimationLibrary_s3ax0")
+
+[node name="Dialog_Text_Change_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1140886028]
+stream = ExtResource("2_ayqp3")

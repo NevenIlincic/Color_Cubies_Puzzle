@@ -1,12 +1,35 @@
 extends TextureButton
 
 @export var level_number: int
+@onready var level_selection: TextureButton = $"."
 
 @onready var color_rect: ColorRect = $ColorRect
 @onready var level_number_label: Label = $Level_Number_Label
+@onready var gray_rect: ColorRect = $Gray_Rect
+
+#SPRITES
+@onready var locked: Sprite2D = $Locked
+@onready var completed: Sprite2D = $Completed
+
+@export var level_sprite: CompressedTexture2D
 
 func _ready() -> void:
 	level_number_label.text = str(level_number)
+	level_selection.texture_normal = level_sprite
+	check_is_level_playable()
+
+func check_is_level_playable():
+	if level_number > Options.last_unlocked_level:
+		gray_rect.visible = true
+		locked.visible = true
+	elif level_number < Options.last_unlocked_level:
+		gray_rect.visible = false
+		locked.visible = false
+		completed.visible = true
+	else:
+		gray_rect.visible = false
+		locked.visible = false
+		completed.visible = false
 
 func _on_color_rect_mouse_entered() -> void:
 	color_rect.color = Color.WHITE

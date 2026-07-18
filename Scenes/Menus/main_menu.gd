@@ -195,7 +195,10 @@ func _on_quit_label_mouse_exited() -> void:
 
 
 func _on_start_label_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		TileGlowManager.clear_pool()
+		var level_path: String = str("res://Scenes/Levels/Playable_Levels/Level_",	Options.last_unlocked_level, ".tscn")
+		get_tree().change_scene_to_file(level_path)
 
 
 func _on_quit_label_gui_input(event: InputEvent) -> void:

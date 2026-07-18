@@ -7,6 +7,8 @@ var is_camera_shake_collision: bool = true
 #EFFECT SOUND
 var is_effect_sound_on: bool = true
 
+#LEVEL INFO
+var last_unlocked_level: int = 1
 #CAMERA SHAKE
 #func turn_camera_shake_on():
 	#is_camera_shake_beat = true

@@ -15,6 +15,8 @@ var last_colored_cell: Vector2i = Vector2i(-999, -999)
 const SPLASH_SCENE = preload("uid://bcgjarvo8plw2")
 var particle_pool: Array[SplashEffect] = []
 
+var is_level_completed: bool = false
+
 #SOUND
 @onready var tile_coloring_sound: AudioStreamPlayer2D = $Tile_Coloring_Sound
 @onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
@@ -32,6 +34,9 @@ var wrong_painted_cells_total: int = 0
 @onready var next_level_label: Label = $Next_Level_Label
 @onready var main_menu_label: Label = $Main_Menu_Label
 
+@onready var dialog: Node2D = $Dialog
+
+@export var current_level: int = 1
 
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
@@ -40,13 +45,21 @@ func _ready() -> void:
 		BackgroundAudioManager.play_background_sound()
 	fill_required_painted_cells_dict()
 	pause_menu.visible = false
+	if current_level == 1:
+		dialog.visible = true
+		dialog.show_text()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_pressed("map"):
 		pause_menu.visible = true
 	if Input.is_action_just_released("map"):
 		pause_menu.visible = false
-
+	if Input.is_action_just_pressed("level_restart"):
+		if not is_level_completed:
+			TileGlowManager.clear_pool()
+			get_tree().reload_current_scene()
+	if Input.is_action_just_pressed("next_dialog"):
+		dialog.show_text()
 func connect_to_signals():
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.spawn_circle_glow.connect(spawn_wall_glow)
@@ -125,14 +138,20 @@ func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, 
 
 func check_is_level_completed():
 	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):
-		next_level_label.visible = true
-		main_menu_label.visible = true
-		level_completed_sound.play()
-		letter_label.play_animation()
-		for player in players:
+		on_level_is_completed()
+
+func on_level_is_completed():
+	Options.last_unlocked_level += 1
+	next_level_label.visible = true
+	main_menu_label.visible = true
+	is_level_completed = true
+	level_completed_sound.play()
+	letter_label.play_animation()
+	for player in players:
+		if player:
 			player.stop_player()
 			player.is_level_completed = true
-			
+		
 func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", player_1, player_2, spawn_position)
 
@@ -182,9 +201,15 @@ func spawn_paint_particles(pos: Vector2, color: Color):
 	p.process_material.set("color", color)
 	p.play_effect()
 
-
 func _on_main_menu_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		TileGlowManager.clear_particle_pool()
 		TileGlowManager.clear_circle_glow_particle_pool()
 		get_tree().change_scene_to_file("res://Scenes/Menus/Main_Menu.tscn")
+
+
+func _on_next_level_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		TileGlowManager.clear_pool()
+		var level_path: String = str("res://Scenes/Levels/Playable_Levels/Level_",current_level + 1, ".tscn")
+		get_tree().change_scene_to_file(level_path)

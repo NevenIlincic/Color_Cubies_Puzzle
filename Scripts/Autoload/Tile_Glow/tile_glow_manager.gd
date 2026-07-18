@@ -65,6 +65,9 @@ func clear_particle_pool():
 func clear_circle_glow_particle_pool():
 	circle_glow_pool.clear()
 
+func clear_pool():
+	clear_particle_pool()
+	clear_circle_glow_particle_pool()
 
 var analyzer: AudioEffectSpectrumAnalyzerInstance
 

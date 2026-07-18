@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://dubvpdle6s8ct" path="res://Scenes/Menus/Levels_Menu.tscn" id="21_5j333"]
 [ext_resource type="PackedScene" uid="uid://b31jd8iv6h8ye" path="res://Scenes/Menus/Options_Menu.tscn" id="22_bvg8g"]
 [ext_resource type="AudioStream" uid="uid://ssudyeo67oxd" path="res://Sounds/Effect/Button_Pressed_Sound.wav" id="23_3jd6m"]
+[ext_resource type="PackedScene" uid="uid://c713tbc623roy" path="res://Scenes/Player/Player_Blue.tscn" id="24_pckku"]
+[ext_resource type="PackedScene" uid="uid://ci2203mu866ny" path="res://Scenes/Player/Player_Yellow.tscn" id="25_4a631"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bc4i4"]
 texture = ExtResource("1_5jqb4")
@@ -275,6 +277,19 @@ is_up_available = false
 position = Vector2(352, 608)
 is_down_available = false
 
+[node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=529818725]
+stream = ExtResource("23_3jd6m")
+volume_db = 5.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1685541984]
+libraries/ = SubResource("AnimationLibrary_pckku")
+
+[node name="Player5" parent="." unique_id=1364443248 instance=ExtResource("24_pckku")]
+position = Vector2(32, 224)
+
+[node name="Player6" parent="." unique_id=398117589 instance=ExtResource("25_4a631")]
+position = Vector2(288, 32)
+
 [node name="Main_Menu_Labels" type="Node2D" parent="." unique_id=1189593482]
 
 [node name="Title" type="Label" parent="Main_Menu_Labels" unique_id=1643311708]
@@ -375,13 +390,6 @@ visible = false
 visible = false
 
 [node name="OptionsMenu" parent="Options_Node" unique_id=1393623055 instance=ExtResource("22_bvg8g")]
-
-[node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=529818725]
-stream = ExtResource("23_3jd6m")
-volume_db = 5.0
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1685541984]
-libraries/ = SubResource("AnimationLibrary_pckku")
 
 [connection signal="gui_input" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_gui_input"]
 [connection signal="mouse_entered" from="Main_Menu_Labels/Start_Label" to="." method="_on_start_label_mouse_entered"]

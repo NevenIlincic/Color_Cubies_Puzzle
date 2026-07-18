@@ -19,7 +19,7 @@ offset_top = -14.0
 offset_right = 1166.0
 offset_bottom = 644.0
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=2063146878]
+[node name="Gray_Rect" type="ColorRect" parent="." unique_id=2063146878]
 visible = false
 layout_mode = 0
 offset_left = -10.0

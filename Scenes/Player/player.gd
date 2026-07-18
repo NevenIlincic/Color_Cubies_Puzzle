@@ -84,6 +84,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("redirect_area"):
 		var marker: RedirectArea = area.get_parent()
 		marker.redirect_player(self)
+		can_read_input = false
 	
 	if area.is_in_group("player_hitbox"):
 		if is_colliding_with_player:
