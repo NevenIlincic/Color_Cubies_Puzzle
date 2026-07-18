@@ -291,6 +291,7 @@ position = Vector2(32, 224)
 position = Vector2(288, 32)
 
 [node name="Main_Menu_Labels" type="Node2D" parent="." unique_id=1189593482]
+position = Vector2(0, -2)
 
 [node name="Title" type="Label" parent="Main_Menu_Labels" unique_id=1643311708]
 texture_filter = 1
@@ -305,6 +306,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Start_Label" type="Label" parent="Main_Menu_Labels" unique_id=1138379336]
+visible = false
 texture_filter = 1
 texture_repeat = 1
 offset_left = 448.0
@@ -319,9 +321,9 @@ text = "START"
 texture_filter = 1
 texture_repeat = 1
 offset_left = 448.0
-offset_top = 384.0
+offset_top = 322.0
 offset_right = 700.0
-offset_bottom = 448.0
+offset_bottom = 386.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "OPTIONS"
@@ -330,9 +332,9 @@ text = "OPTIONS"
 texture_filter = 1
 texture_repeat = 1
 offset_left = 448.0
-offset_top = 448.0
+offset_top = 386.0
 offset_right = 586.0
-offset_bottom = 512.0
+offset_bottom = 450.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "QUIT"
@@ -341,9 +343,9 @@ text = "QUIT"
 texture_filter = 1
 texture_repeat = 1
 offset_left = 448.0
-offset_top = 320.0
+offset_top = 258.0
 offset_right = 640.0
-offset_bottom = 384.0
+offset_bottom = 322.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "LEVELS"

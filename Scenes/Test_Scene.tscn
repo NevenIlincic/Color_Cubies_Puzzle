@@ -186,6 +186,10 @@ visible = false
 z_index = -2
 tile_set = SubResource("TileSet_fhwqp")
 
+[node name="Dialog" parent="." unique_id=1579678240 instance=ExtResource("27_s8unp")]
+visible = false
+position = Vector2(16, 1)
+
 [node name="Pause_Menu" type="Node2D" parent="." unique_id=1962721160]
 visible = false
 z_index = 99
@@ -378,10 +382,6 @@ mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "MAIN MENU"
 script = ExtResource("24_q2r4x")
-
-[node name="Dialog" parent="." unique_id=1579678240 instance=ExtResource("27_s8unp")]
-visible = false
-position = Vector2(16, 1)
 
 [connection signal="gui_input" from="Pause_Menu/Main_Menu_Label" to="." method="_on_main_menu_label_gui_input"]
 [connection signal="mouse_entered" from="Pause_Menu/Main_Menu_Label" to="Pause_Menu/Main_Menu_Label" method="_on_mouse_entered"]

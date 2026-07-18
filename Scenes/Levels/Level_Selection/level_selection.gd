@@ -37,3 +37,9 @@ func _on_color_rect_mouse_entered() -> void:
 
 func _on_color_rect_mouse_exited() -> void:
 	color_rect.color = Color.DIM_GRAY
+
+
+func _on_pressed() -> void:
+	TileGlowManager.clear_pool()
+	var level_path: String = str("res://Scenes/Levels/Playable_Levels/Level_", level_number, ".tscn")
+	get_tree().change_scene_to_file(level_path)
