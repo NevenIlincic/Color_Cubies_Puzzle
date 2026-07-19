@@ -89,11 +89,12 @@ func fill_required_painted_cells_dict():
 	print("Mapa skenirana. Ukupno ćelija za bojenje: ", total_required)
 func spawn_wall_glow():
 	camera.punch_zoom()
-	var used_cells = wall_tile_map.get_used_cells()
-	var tween = create_tween()
-	
-	tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
-	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
+	if Options.is_tile_glow_on:
+		var used_cells = wall_tile_map.get_used_cells()
+		var tween = create_tween()
+		
+		tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
+		tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
 
 			
 func _process(delta: float) -> void:

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bwvmtbtire24w" path="res://Sprites/Levels_Required/Level_2.png" id="6_a5qdq"]
 [ext_resource type="Texture2D" uid="uid://b7rug1e085bn8" path="res://Sprites/Levels_Required/Level_3.png" id="7_o1qst"]
 [ext_resource type="Texture2D" uid="uid://btv7w76f7g3h6" path="res://Sprites/Levels_Required/Level_4.png" id="8_1feow"]
+[ext_resource type="Texture2D" uid="uid://cuw8lu52pea25" path="res://Sprites/Levels_Required/Level_5.png" id="9_3rmwe"]
 
 [node name="LevelsMenu" type="Node2D" unique_id=345761145]
 script = ExtResource("1_0w4ag")
@@ -61,12 +62,12 @@ horizontal_scroll_mode = 3
 [node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer" unique_id=482564459]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -500)
 offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_pivot_ratio = Vector2(0.5, 0)
 offset_transform_visual_only = false
 mouse_filter = 2
 theme_override_constants/separation = 100
-alignment = 1
+accessibility_region = true
 
 [node name="Level_1" parent="ScrollContainer/VBoxContainer2" unique_id=567659410 instance=ExtResource("4_0w4ag")]
 layout_mode = 2
@@ -90,6 +91,12 @@ layout_mode = 2
 stretch_mode = 0
 level_number = 4
 level_sprite = ExtResource("8_1feow")
+
+[node name="Level_5" parent="ScrollContainer/VBoxContainer2" unique_id=1015967156 instance=ExtResource("4_0w4ag")]
+layout_mode = 2
+stretch_mode = 0
+level_number = 5
+level_sprite = ExtResource("9_3rmwe")
 
 [node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=312971362]
 stream = ExtResource("5_wkjug")

@@ -1,0 +1,199 @@
+[gd_scene format=4 uid="uid://de42ld34ksukt"]
+
+[ext_resource type="PackedScene" uid="uid://7de2yjmayckv" path="res://Scenes/Test_Scene.tscn" id="1_8jsfo"]
+[ext_resource type="Texture2D" uid="uid://cuw8lu52pea25" path="res://Sprites/Levels_Required/Level_5.png" id="2_66vx0"]
+[ext_resource type="PackedScene" uid="uid://rae4hoja8pg2" path="res://Scenes/Marker/Stop_Area.tscn" id="2_e5icm"]
+[ext_resource type="PackedScene" uid="uid://cgo0dc4g8nc6x" path="res://Scenes/Marker/Redirect_Area.tscn" id="3_hpw33"]
+[ext_resource type="PackedScene" uid="uid://c2mek5gbfnwed" path="res://Scenes/Player/Player_Purple.tscn" id="5_yb31h"]
+[ext_resource type="PackedScene" uid="uid://c713tbc623roy" path="res://Scenes/Player/Player_Blue.tscn" id="7_mdqw2"]
+
+[node name="TestScene" unique_id=2097411035 instance=ExtResource("1_8jsfo")]
+current_level = 5
+
+[node name="Wall_TileMap" parent="." index="1" unique_id=1743158878]
+tile_map_data = PackedByteArray("AAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAcAAQAAAAAAAAAGAAcAAgAAAAAAAAANAAQAAwAAAAAAAAAGAAQABAAAAAAAAAAJAAMAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAABAAQAAAAAAAAAAAABAAYAAAAAAAAAAAABAAUAAAAAAAAAAAADAAUAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAAQAAQAAwAAAAAAAAACAAQABAAAAAAAAAAJAAUABAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAQAAAAAAAAA=")
+
+[node name="Required_TileMap" parent="." index="10" unique_id=61699995]
+tile_map_data = PackedByteArray("AAAJAAQAAAAAAAAAAgAJAAYAAAAAAAAAAgAKAAYAAAAAAAAAAgAKAAUAAAAAAAAAAgAKAAQAAAAAAAAAAgAKAAMAAAAAAAAAAgALAAMAAAAAAAAAAgAMAAMAAAAAAAAAAgANAAMAAAAAAAAAAgAOAAMAAAAAAAAAAgAOAAQAAAAAAAAAAgAPAAQAAAAAAAAAAgAQAAQAAAAAAAAAAgAQAAUAAAAAAAAAAgAQAAYAAAAAAAAAAgAPAAYAAAAAAAAAAgAOAAYAAAAAAAAAAgAOAAUAAAAAAAAAAgANAAUAAAAAAAAAAgANAAQAAAAAAAAAAgAMAAQAAAAAAAAAAgALAAQAAAAAAAAAAgALAAUAAAAAAAAAAgALAAYAAAAAAAAAAgANAAcAAAAAAAAAAgAOAAcAAAAAAAAAAgANAAYAAAAAAAAAAgAMAAYAAAAAAAAAAgAEAAcAAAAAAAAAAwAFAAcAAAAAAAAAAwAGAAcAAAAAAAAAAwAHAAcAAAAAAAAAAwAIAAcAAAAAAAAAAwAIAAYAAAAAAAAAAwAIAAUAAAAAAAAAAwAIAAQAAAAAAAAAAwAIAAMAAAAAAAAAAwAHAAMAAAAAAAAAAwAGAAMAAAAAAAAAAwAFAAMAAAAAAAAAAwAEAAMAAAAAAAAAAwAEAAQAAAAAAAAAAwAFAAQAAAAAAAAAAwAGAAQAAAAAAAAAAwAHAAQAAAAAAAAAAwAHAAUAAAAAAAAAAwAGAAUAAAAAAAAAAwAFAAUAAAAAAAAAAwAEAAUAAAAAAAAAAwAEAAYAAAAAAAAAAwAFAAYAAAAAAAAAAwAGAAYAAAAAAAAAAwAHAAYAAAAAAAAAAwADAAYAAAAAAAAAAwACAAYAAAAAAAAAAwACAAUAAAAAAAAAAwACAAQAAAAAAAAAAwADAAQAAAAAAAAAAwAMAAUAAAAAAAAAAgAJAAUAAAAAAAAAAgA=")
+
+[node name="Required_Look_Sprite" parent="Pause_Menu" parent_id_path=PackedInt32Array(1962721160) index="4" unique_id=1350872600]
+texture = ExtResource("2_66vx0")
+
+[node name="Stop_Area" parent="." index="18" unique_id=235256941 instance=ExtResource("2_e5icm")]
+position = Vector2(225, 415)
+is_up_available = false
+is_down_available = false
+
+[node name="Stop_Area2" parent="." index="19" unique_id=1125776358 instance=ExtResource("2_e5icm")]
+position = Vector2(224, 288)
+is_up_available = false
+is_down_available = false
+
+[node name="Stop_Area4" parent="." index="20" unique_id=1838416035 instance=ExtResource("2_e5icm")]
+position = Vector2(352, 288)
+is_right_available = false
+
+[node name="Stop_Area5" parent="." index="21" unique_id=23728599 instance=ExtResource("2_e5icm")]
+position = Vector2(352, 224)
+is_up_available = false
+
+[node name="Stop_Area6" parent="." index="22" unique_id=658055551 instance=ExtResource("2_e5icm")]
+position = Vector2(288, 224)
+is_up_available = false
+is_left_available = false
+
+[node name="Stop_Area7" parent="." index="23" unique_id=1754762649 instance=ExtResource("2_e5icm")]
+position = Vector2(352, 480)
+is_down_available = false
+
+[node name="Stop_Area8" parent="." index="24" unique_id=137558413 instance=ExtResource("2_e5icm")]
+position = Vector2(288, 352)
+is_left_available = false
+
+[node name="Stop_Area9" parent="." index="25" unique_id=602149441 instance=ExtResource("2_e5icm")]
+position = Vector2(160, 352)
+is_left_available = false
+is_right_available = false
+
+[node name="Stop_Area10" parent="." index="26" unique_id=1770545873 instance=ExtResource("2_e5icm")]
+position = Vector2(416, 224)
+is_up_available = false
+is_down_available = false
+
+[node name="Stop_Area11" parent="." index="27" unique_id=1126351098 instance=ExtResource("2_e5icm")]
+position = Vector2(480, 224)
+is_up_available = false
+
+[node name="Stop_Area12" parent="." index="28" unique_id=1197982738 instance=ExtResource("2_e5icm")]
+position = Vector2(544, 224)
+is_up_available = false
+is_right_available = false
+
+[node name="Stop_Area13" parent="." index="29" unique_id=1573398679 instance=ExtResource("2_e5icm")]
+position = Vector2(480, 480)
+is_down_available = false
+is_left_available = false
+
+[node name="Stop_Area14" parent="." index="30" unique_id=268308137 instance=ExtResource("2_e5icm")]
+position = Vector2(544, 480)
+is_down_available = false
+is_right_available = false
+
+[node name="Stop_Area15" parent="." index="31" unique_id=941873373 instance=ExtResource("2_e5icm")]
+position = Vector2(608, 416)
+is_down_available = false
+
+[node name="Stop_Area16" parent="." index="32" unique_id=443843493 instance=ExtResource("2_e5icm")]
+position = Vector2(672, 416)
+is_down_available = false
+
+[node name="Stop_Area20" parent="." index="33" unique_id=995873075 instance=ExtResource("2_e5icm")]
+position = Vector2(928, 480)
+is_down_available = false
+is_right_available = false
+
+[node name="Stop_Area21" parent="." index="34" unique_id=889837173 instance=ExtResource("2_e5icm")]
+position = Vector2(992, 416)
+is_up_available = false
+is_down_available = false
+
+[node name="Stop_Area22" parent="." index="35" unique_id=1404120243 instance=ExtResource("2_e5icm")]
+position = Vector2(1056, 416)
+is_down_available = false
+is_right_available = false
+
+[node name="Stop_Area23" parent="." index="36" unique_id=1825796402 instance=ExtResource("2_e5icm")]
+position = Vector2(1056, 352)
+is_left_available = false
+is_right_available = false
+
+[node name="Stop_Area24" parent="." index="37" unique_id=27685580 instance=ExtResource("2_e5icm")]
+position = Vector2(992, 288)
+is_up_available = false
+is_down_available = false
+
+[node name="Stop_Area25" parent="." index="38" unique_id=934964582 instance=ExtResource("2_e5icm")]
+position = Vector2(928, 288)
+is_left_available = false
+
+[node name="Stop_Area26" parent="." index="39" unique_id=105693038 instance=ExtResource("2_e5icm")]
+position = Vector2(928, 224)
+is_up_available = false
+is_right_available = false
+
+[node name="Stop_Area27" parent="." index="40" unique_id=606079234 instance=ExtResource("2_e5icm")]
+position = Vector2(608, 288)
+is_up_available = false
+
+[node name="Stop_Area28" parent="." index="41" unique_id=1203148495 instance=ExtResource("2_e5icm")]
+position = Vector2(672, 224)
+is_up_available = false
+is_left_available = false
+
+[node name="Stop_Area29" parent="." index="42" unique_id=769993551 instance=ExtResource("2_e5icm")]
+position = Vector2(736, 224)
+is_up_available = false
+
+[node name="Stop_Area30" parent="." index="43" unique_id=1680970714 instance=ExtResource("2_e5icm")]
+position = Vector2(800, 224)
+is_up_available = false
+
+[node name="Stop_Area31" parent="." index="44" unique_id=590688677 instance=ExtResource("2_e5icm")]
+position = Vector2(864, 224)
+is_up_available = false
+is_down_available = false
+
+[node name="Redirect_Area2" parent="." index="45" unique_id=577942463 instance=ExtResource("3_hpw33")]
+position = Vector2(416, 288)
+redirect_rotation = "TOP_LEFT"
+
+[node name="Redirect_Area3" parent="." index="46" unique_id=781176000 instance=ExtResource("3_hpw33")]
+position = Vector2(288, 480)
+redirect_rotation = "BOTTOM_LEFT"
+
+[node name="Redirect_Area4" parent="." index="47" unique_id=865284205 instance=ExtResource("3_hpw33")]
+position = Vector2(416, 480)
+redirect_rotation = "BOTTOM_RIGHT"
+
+[node name="Redirect_Area5" parent="." index="48" unique_id=1251884332 instance=ExtResource("3_hpw33")]
+position = Vector2(864, 288)
+redirect_rotation = "TOP_RIGHT"
+
+[node name="Redirect_Area6" parent="." index="49" unique_id=729190374 instance=ExtResource("3_hpw33")]
+position = Vector2(1056, 288)
+redirect_rotation = "TOP_RIGHT"
+
+[node name="Stop_Area32" parent="." index="50" unique_id=2020300019 instance=ExtResource("2_e5icm")]
+position = Vector2(928, 352)
+is_right_available = false
+
+[node name="Player2" parent="." index="51" unique_id=1129883322 instance=ExtResource("5_yb31h")]
+position = Vector2(352, 480)
+
+[node name="Player4" parent="." index="52" unique_id=896316312 instance=ExtResource("7_mdqw2")]
+position = Vector2(928, 352)
+
+[node name="Redirect_Area7" parent="." index="53" unique_id=1983321963 instance=ExtResource("3_hpw33")]
+position = Vector2(160, 288)
+redirect_rotation = "TOP_LEFT"
+
+[node name="Redirect_Area8" parent="." index="54" unique_id=1811711444 instance=ExtResource("3_hpw33")]
+position = Vector2(608, 352)
+redirect_rotation = "TOP_LEFT"
+
+[node name="Stop_Area18" parent="." index="55" unique_id=358212024 instance=ExtResource("2_e5icm")]
+position = Vector2(160, 416)
+is_down_available = false
+is_left_available = false
+
+[node name="Stop_Area19" parent="." index="56" unique_id=1741103016 instance=ExtResource("2_e5icm")]
+position = Vector2(736, 416)
+is_down_available = false
+
+[node name="Redirect_Area" parent="." index="57" unique_id=524859982 instance=ExtResource("3_hpw33")]
+position = Vector2(864, 480)
+redirect_rotation = "BOTTOM_LEFT"
+
+[node name="Stop_Area3" parent="." index="58" unique_id=257535541 instance=ExtResource("2_e5icm")]
+position = Vector2(800, 416)
+is_down_available = false
