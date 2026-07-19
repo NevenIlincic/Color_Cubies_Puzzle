@@ -137,9 +137,46 @@ position = Vector2(23.999992, 15.999992)
 scale = Vector2(0.22815529, 0.29874215)
 texture = ExtResource("5_t4wu3")
 
+[node name="Effects_Options" type="Node2D" parent="Options" unique_id=1623494110]
+position = Vector2(0, 24)
+
+[node name="Effects_Label" type="Label" parent="Options/Effects_Options" unique_id=1410526825]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 16.0
+offset_top = 328.0
+offset_right = 189.0
+offset_bottom = 377.0
+theme_override_font_sizes/font_size = 48
+text = "Effects"
+
+[node name="Tile_Glow_On_Beat_Color_Rect" type="ColorRect" parent="Options/Effects_Options" unique_id=971795800]
+offset_left = 579.0
+offset_top = 320.0
+offset_right = 619.0
+offset_bottom = 360.0
+
+[node name="Checked_Out_Tile_Glow" type="Sprite2D" parent="Options/Effects_Options/Tile_Glow_On_Beat_Color_Rect" unique_id=891518047]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(23.999992, 15.999992)
+scale = Vector2(0.22815529, 0.29874215)
+texture = ExtResource("5_t4wu3")
+
+[node name="Tile_Glow_Label" type="Label" parent="Options/Effects_Options" unique_id=656206600]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 248.0
+offset_top = 328.0
+offset_right = 503.0
+offset_bottom = 365.0
+theme_override_font_sizes/font_size = 36
+text = "Tile glow on beat:"
+
 [connection signal="gui_input" from="Back_Label" to="." method="_on_back_label_gui_input"]
 [connection signal="mouse_entered" from="Back_Label" to="Back_Label" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Back_Label" to="Back_Label" method="_on_mouse_exited"]
 [connection signal="gui_input" from="Options/Camera_Options/Shake_On_Beat_Color_Rect" to="." method="_on_shake_on_beat_color_rect_gui_input"]
 [connection signal="gui_input" from="Options/Camera_Options/Shake_On_Collision_Color_Rect" to="." method="_on_shake_on_collision_color_rect_gui_input"]
 [connection signal="gui_input" from="Options/Sound_Options/Effects_Sound_Color_Rect" to="." method="_on_effects_sound_color_rect_gui_input"]
+[connection signal="gui_input" from="Options/Effects_Options/Tile_Glow_On_Beat_Color_Rect" to="." method="_on_tile_glow_on_beat_color_rect_gui_input"]

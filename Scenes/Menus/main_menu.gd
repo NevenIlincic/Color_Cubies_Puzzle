@@ -65,10 +65,11 @@ func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector
 func on_beat_punch():
 	camera.punch_zoom()
 	
-	var tween = create_tween()
-
-	tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
-	tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
+	if Options.is_tile_glow_on:
+		var tween = create_tween()
+		
+		tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
+		tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
 	
 func return_random_tile_pos() -> Vector2i:
 	var x = random_generator.randi_range(0, 18)

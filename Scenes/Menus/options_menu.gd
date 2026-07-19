@@ -6,6 +6,7 @@ extends Node2D
 @onready var checked_out_collision: Sprite2D = $Options/Camera_Options/Shake_On_Collision_Color_Rect/Checked_Out_Collision
 @onready var checked_out_effects: Sprite2D = $Options/Sound_Options/Effects_Sound_Color_Rect/Checked_Out_Effects
 @onready var checked_out_beat: Sprite2D = $Options/Camera_Options/Shake_On_Beat_Color_Rect/Checked_Out_Beat
+@onready var checked_out_tile_glow: Sprite2D = $Options/Effects_Options/Tile_Glow_On_Beat_Color_Rect/Checked_Out_Tile_Glow
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -42,3 +43,10 @@ func _on_effects_sound_color_rect_gui_input(event: InputEvent) -> void:
 		button_click_sound.play()
 		Options.turn_on_off_effect_sounds(!Options.is_effect_sound_on)
 		checked_out_effects.visible = Options.is_effect_sound_on
+
+
+func _on_tile_glow_on_beat_color_rect_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button_click_sound.play()
+		Options.turn_on_off_tile_glow(!Options.is_tile_glow_on)
+		checked_out_tile_glow.visible = Options.is_tile_glow_on
