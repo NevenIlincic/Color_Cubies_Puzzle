@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Color_Cubies"
-run/main_scene="uid://duvr1du47wafb"
+run/main_scene="uid://85qbk3xkv2a8"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

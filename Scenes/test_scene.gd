@@ -128,6 +128,7 @@ func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, 
 	if required_painted_cells.has(tile_map_pos):
 		if required_painted_cells[tile_map_pos] == new_alt_id: #AKO JE ISPRAVNO OBOJEN IGRAC PRESAO PREKO POTREBNE CELIJE
 			painted_cells_total += 1
+			print(painted_cells_total)
 			check_is_level_completed()
 		else:
 			if required_painted_cells[tile_map_pos] == current_alt_id: #AKO JE POGRESNO OBOJEN IGRAC PRESAO PREKO ISPRAVNO OBOJENE CELIJE
@@ -149,6 +150,9 @@ func on_level_is_completed():
 	letter_label.play_animation()
 	for player in players:
 		if player:
+			spawn_paint_particles(player.global_position, Color.WHITE)
+			player_colliding_sound.play()
+			player.queue_free()
 			player.stop_player()
 			player.is_level_completed = true
 		
@@ -159,18 +163,21 @@ func _spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vecto
 	var has_item: bool = false
 	var splash_color = Color.WHITE
 	if player_2.player_tile_id in player_1.available_tile_id_for_mix:
+		var start_tile = map.local_to_map(map.to_local(spawn_position))
+		var cell_center = map.to_global(map.map_to_local(start_tile))
+		
 		var tile_id_sum: int = player_1.player_tile_id + player_2.player_tile_id
 		has_item = true
 		var new_player: Player = PlayerManager.colors_info[tile_id_sum].instantiate()
 		add_child(new_player)
 		new_player.global_position = spawn_position
+		new_player.current_tile_position = start_tile
+		handle_tile_change(new_player, start_tile)
 		players.append(new_player)
 		snap_to_grid(new_player)
 		
 		#Set splash color
 		splash_color = new_player.splash_color
-		var start_tile = map.local_to_map(map.to_local(spawn_position))
-		var cell_center = map.to_global(map.map_to_local(start_tile))
 		map.set_cell(start_tile, 0, Vector2i(0, 0), new_player.player_tile_id)
 		TileGlowManager.spawn_paint_particles(cell_center, start_tile, new_player.player_tile_id, self, false)
 
