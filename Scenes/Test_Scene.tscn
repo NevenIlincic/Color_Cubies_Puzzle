@@ -206,10 +206,10 @@ offset_bottom = 661.0
 color = Color(0.15686275, 0.14901961, 0.14901961, 0.6)
 
 [node name="White_Color_Rect" type="ColorRect" parent="Pause_Menu" unique_id=189615723]
-offset_left = 511.0
-offset_top = 254.0
-offset_right = 1089.0
-offset_bottom = 577.0
+offset_left = 447.0
+offset_top = 193.0
+offset_right = 1025.0
+offset_bottom = 516.0
 
 [node name="Main_Menu_Label" type="Label" parent="Pause_Menu" unique_id=1545280335]
 texture_filter = 1
@@ -226,12 +226,12 @@ script = ExtResource("24_q2r4x")
 [node name="Required_Look_Sprite" type="Sprite2D" parent="Pause_Menu" unique_id=1350872600]
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(800, 416.00003)
+position = Vector2(736, 355.00003)
 scale = Vector2(0.49620515, 0.49980313)
 texture = ExtResource("16_6uspl")
 
 [node name="Cubies" type="Node2D" parent="Pause_Menu" unique_id=267103187]
-position = Vector2(64, 256)
+position = Vector2(64, 194)
 
 [node name="Red" type="Sprite2D" parent="Pause_Menu/Cubies" unique_id=768446699]
 texture_filter = 1

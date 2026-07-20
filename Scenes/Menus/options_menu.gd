@@ -8,16 +8,16 @@ extends Node2D
 @onready var checked_out_beat: Sprite2D = $Options/Camera_Options/Shake_On_Beat_Color_Rect/Checked_Out_Beat
 @onready var checked_out_tile_glow: Sprite2D = $Options/Effects_Options/Tile_Glow_On_Beat_Color_Rect/Checked_Out_Tile_Glow
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	set_checked_out_sprites()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
+func set_checked_out_sprites():
+	checked_out_collision.visible = Options.is_camera_shake_collision
+	checked_out_effects.visible = Options.is_effect_sound_on
+	checked_out_beat.visible = Options.is_camera_shake_beat
+	checked_out_tile_glow.visible = Options.is_tile_glow_on
+	
 func _on_back_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		button_click_sound.play()
