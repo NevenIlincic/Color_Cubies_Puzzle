@@ -23,30 +23,81 @@ func _on_back_label_gui_input(event: InputEvent) -> void:
 		button_click_sound.play()
 		Signals.show_main_menu.emit()
 
+var last_click_time: int = 0
+const CLICK_COOLDOWN: int = 250 # Vreme u milisekundama (0.25 sekundi)
 
 func _on_shake_on_beat_color_rect_gui_input(event: InputEvent) -> void:
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		button_click_sound.play()
-		Options.turn_on_off_camera_shake_beat(!Options.is_camera_shake_beat)
-		checked_out_beat.visible = Options.is_camera_shake_beat
+	var current_time = Time.get_ticks_msec()
+	if current_time - last_click_time < CLICK_COOLDOWN:
+		return
 
+	if Options.is_mobile:
+		if event is InputEventScreenTouch and event.pressed:
+			last_click_time = current_time
+			execute_shake_on_beat_action()
+
+	else:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			last_click_time = current_time
+			execute_shake_on_beat_action()
+func execute_shake_on_beat_action():
+	button_click_sound.play()
+	Options.turn_on_off_camera_shake_beat(!Options.is_camera_shake_beat)
+	checked_out_beat.visible = Options.is_camera_shake_beat
 
 func _on_shake_on_collision_color_rect_gui_input(event: InputEvent) -> void:
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		button_click_sound.play()
-		Options.turn_on_off_camera_shake_collision(!Options.is_camera_shake_collision)
-		checked_out_collision.visible = Options.is_camera_shake_collision
+	var current_time = Time.get_ticks_msec()
+	if current_time - last_click_time < CLICK_COOLDOWN:
+		return
+		
+	if Options.is_mobile:
+		if event is InputEventScreenTouch and event.pressed:
+			last_click_time = current_time
+			execute_shake_on_collision_action()
 
+	else:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			last_click_time = current_time
+			execute_shake_on_collision_action()
+func execute_shake_on_collision_action():
+	button_click_sound.play()
+	Options.turn_on_off_camera_shake_collision(!Options.is_camera_shake_collision)
+	checked_out_collision.visible = Options.is_camera_shake_collision
 
 func _on_effects_sound_color_rect_gui_input(event: InputEvent) -> void:
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		button_click_sound.play()
-		Options.turn_on_off_effect_sounds(!Options.is_effect_sound_on)
-		checked_out_effects.visible = Options.is_effect_sound_on
+	var current_time = Time.get_ticks_msec()
+	if current_time - last_click_time < CLICK_COOLDOWN:
+		return
+		
+	if Options.is_mobile:
+		if event is InputEventScreenTouch and event.pressed:
+			last_click_time = current_time
+			execute_effects_sound_action()
 
+	else:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			last_click_time = current_time
+			execute_effects_sound_action()
+func execute_effects_sound_action():
+	button_click_sound.play()
+	Options.turn_on_off_effect_sounds(!Options.is_effect_sound_on)
+	checked_out_effects.visible = Options.is_effect_sound_on
 
 func _on_tile_glow_on_beat_color_rect_gui_input(event: InputEvent) -> void:
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		button_click_sound.play()
-		Options.turn_on_off_tile_glow(!Options.is_tile_glow_on)
-		checked_out_tile_glow.visible = Options.is_tile_glow_on
+	var current_time = Time.get_ticks_msec()
+	if current_time - last_click_time < CLICK_COOLDOWN:
+		return
+		
+	if Options.is_mobile:
+		if event is InputEventScreenTouch and event.pressed:
+			last_click_time = current_time
+			execute_tile_glow_on_beat_action()
+
+	else:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			last_click_time = current_time
+			execute_tile_glow_on_beat_action()
+func execute_tile_glow_on_beat_action():
+	button_click_sound.play()
+	Options.turn_on_off_tile_glow(!Options.is_tile_glow_on)
+	checked_out_tile_glow.visible = Options.is_tile_glow_on		

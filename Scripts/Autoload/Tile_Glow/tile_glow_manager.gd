@@ -79,10 +79,10 @@ func _ready():
 		if effect is AudioEffectSpectrumAnalyzer:
 			analyzer = AudioServer.get_bus_effect_instance(bus_idx, i)
 			break
-			
+
+		
 func _process(delta):
 	if analyzer:
 		var magnitude = analyzer.get_magnitude_for_frequency_range(20, 100).length()
-		
-		if magnitude > 0.05: # Smanji prag za test
+		if magnitude > 0.05:
 			Signals.spawn_circle_glow.emit()

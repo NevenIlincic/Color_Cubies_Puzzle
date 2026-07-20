@@ -14,11 +14,12 @@ config/name="Color_Cubies"
 run/main_scene="uid://duvr1du47wafb"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/image="uid://82wwvhtdg7l8"
-config/icon="res://icon.svg"
+config/icon="uid://dw7btrt3r0ogf"
 
 [audio]
 
 buses/default_bus_layout="uid://b8m2kmbguum5b"
+general/default_playback_type.web=0
 
 [autoload]
 
@@ -32,9 +33,8 @@ LevelManager="*uid://dyvivq61wo787"
 [display]
 
 window/size/viewport_height=640
-window/size/mode=3
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="ignore"
 
 [gui]
 
@@ -77,6 +77,10 @@ next_dialog={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
 ]
 }
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [physics]
 

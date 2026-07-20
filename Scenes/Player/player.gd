@@ -31,29 +31,56 @@ var is_colliding_with_player: bool = false
 
 var current_tile_position: Vector2i
 
+func move_right():
+	if can_move_right and not is_level_completed:
+		horizontal_direction = 1.0
+		can_read_input = false
+		move_trail.emitting = true
+func move_left():
+	if can_move_left and not is_level_completed:
+		horizontal_direction = -1.0
+		can_read_input = false
+		move_trail.emitting = true
+func move_up():
+	if can_move_up and not is_level_completed:
+		vertical_direction = -1.0
+		can_read_input = false
+		move_trail.emitting = true
+func move_down():
+	if can_move_down and not is_level_completed:
+		vertical_direction = 1.0
+		can_read_input = false
+		move_trail.emitting = true
+		
 func _unhandled_input(event: InputEvent) -> void:
-	if can_read_input:
-		if Input.is_action_just_pressed("right"):
-			if can_move_right and not is_level_completed:
-				horizontal_direction = 1.0
-				can_read_input = false
-				move_trail.emitting = true
-		if Input.is_action_just_pressed("left"):
-			if can_move_left and not is_level_completed:
-				horizontal_direction = -1.0
-				can_read_input = false
-				move_trail.emitting = true
-		if Input.is_action_just_pressed("up"):
-			if can_move_up and not is_level_completed:
-				vertical_direction = -1.0
-				can_read_input = false
-				move_trail.emitting = true
-				#move_trail.process_material.gravity = Vector2(0.0, -500.0)
-		if Input.is_action_just_pressed("down"):
-			if can_move_down and not is_level_completed:
-				vertical_direction = 1.0
-				can_read_input = false
-				move_trail.emitting = true
+	if not Options.is_mobile:
+		if can_read_input:
+			if Input.is_action_just_pressed("right"):
+				move_right()
+			if Input.is_action_just_pressed("left"):
+				move_left()
+			if Input.is_action_just_pressed("up"):
+				move_up()
+					#move_trail.process_material.gravity = Vector2(0.0, -500.0)
+			if Input.is_action_just_pressed("down"):
+				move_down()
+	else:
+		if event is InputEventScreenDrag:
+			if can_read_input:
+				var delta = event.relative
+				if delta.length() < 10.0:
+					return
+					
+				if abs(delta.x) > abs(delta.y):
+					if delta.x > 0:
+						move_right()
+					else:
+						move_left()
+				else:
+					if delta.y > 0:
+						move_down()
+					else:
+						move_up()
 
 			
 func _process(delta: float) -> void:
