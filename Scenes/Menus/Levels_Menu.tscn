@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://cuw8lu52pea25" path="res://Sprites/Levels_Required/Level_5.png" id="9_3rmwe"]
 [ext_resource type="Texture2D" uid="uid://c6vcb52v02weu" path="res://Sprites/Levels_Required/Level_6.png" id="10_buby3"]
 [ext_resource type="Texture2D" uid="uid://mbwlaeecvqbq" path="res://Sprites/Levels_Required/Level_7.png" id="11_kmlme"]
+[ext_resource type="Texture2D" uid="uid://bu0sufk34qhoj" path="res://Sprites/Levels_Required/Level_8.png" id="12_hgkg3"]
+[ext_resource type="Texture2D" uid="uid://dafwnxdmvqe04" path="res://Sprites/Levels_Required/Level_9.png" id="13_5pjbk"]
 
 [node name="LevelsMenu" type="Node2D" unique_id=345761145]
 script = ExtResource("1_0w4ag")
@@ -111,6 +113,18 @@ layout_mode = 2
 stretch_mode = 0
 level_number = 7
 level_sprite = ExtResource("11_kmlme")
+
+[node name="Level_8" parent="ScrollContainer/VBoxContainer2" unique_id=1285678513 instance=ExtResource("4_0w4ag")]
+layout_mode = 2
+stretch_mode = 0
+level_number = 8
+level_sprite = ExtResource("12_hgkg3")
+
+[node name="Level_9" parent="ScrollContainer/VBoxContainer2" unique_id=1586015660 instance=ExtResource("4_0w4ag")]
+layout_mode = 2
+stretch_mode = 0
+level_number = 9
+level_sprite = ExtResource("13_5pjbk")
 
 [node name="Button_Click_Sound" type="AudioStreamPlayer2D" parent="." unique_id=312971362]
 stream = ExtResource("5_wkjug")
