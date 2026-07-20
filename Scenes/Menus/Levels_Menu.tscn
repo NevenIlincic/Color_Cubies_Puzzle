@@ -128,6 +128,7 @@ level_number = 9
 level_sprite = ExtResource("13_5pjbk")
 
 [node name="Level_10" parent="ScrollContainer/VBoxContainer2" unique_id=877258283 instance=ExtResource("4_0w4ag")]
+z_index = 10
 layout_mode = 2
 stretch_mode = 0
 level_number = 10

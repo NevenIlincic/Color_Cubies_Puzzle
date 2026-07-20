@@ -9,6 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://c713tbc623roy" path="res://Scenes/Player/Player_Blue.tscn" id="6_213wq"]
 [ext_resource type="PackedScene" uid="uid://ci2203mu866ny" path="res://Scenes/Player/Player_Yellow.tscn" id="7_q726u"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
+size = Vector2(224, 664)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjc5n"]
+size = Vector2(1232, 128)
+
 [node name="TestScene" unique_id=2097411035 instance=ExtResource("1_6frx4")]
 current_level = 7
 
@@ -233,3 +239,31 @@ is_down_available = false
 [node name="Stop_Area35" parent="." index="71" unique_id=1307696955 instance=ExtResource("2_xq13p")]
 position = Vector2(416, 160)
 is_right_available = false
+
+[node name="Destroy_Area" type="Area2D" parent="." index="73" unique_id=1197504426 groups=["destroy_area"]]
+position = Vector2(-128, 328)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destroy_Area" index="0" unique_id=143105921]
+position = Vector2(-32, -12)
+shape = SubResource("RectangleShape2D_06txj")
+
+[node name="Destroy_Area_2" type="Area2D" parent="." index="74" unique_id=1971391679 groups=["destroy_area"]]
+position = Vector2(1384, 344)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destroy_Area_2" index="0" unique_id=1010896523]
+position = Vector2(-32, -12)
+shape = SubResource("RectangleShape2D_06txj")
+
+[node name="Destroy_Area_3" type="Area2D" parent="." index="75" unique_id=144767421 groups=["destroy_area"]]
+position = Vector2(608, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destroy_Area_3" index="0" unique_id=390983811]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_jjc5n")
+
+[node name="Destroy_Area_4" type="Area2D" parent="." index="76" unique_id=69653536 groups=["destroy_area"]]
+position = Vector2(592, 728)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destroy_Area_4" index="0" unique_id=852834922]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_jjc5n")

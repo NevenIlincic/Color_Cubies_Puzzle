@@ -1,14 +1,14 @@
 extends Node
 
 #CAMERA SHAKE
-var is_camera_shake_beat: bool = false
-var is_camera_shake_collision: bool = false
+var is_camera_shake_beat: bool = true
+var is_camera_shake_collision: bool = true
 
 #EFFECT SOUND
 var is_effect_sound_on: bool = true
 
 #TILE GLOW
-var is_tile_glow_on: bool = false
+var is_tile_glow_on: bool = true
 
 #LEVEL INFO
 var last_unlocked_level: int = 1

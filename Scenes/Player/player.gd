@@ -86,6 +86,9 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		marker.redirect_player(self)
 		can_read_input = false
 	
+	if area.is_in_group("destroy_area"):
+		queue_free()
+
 	if area.is_in_group("player_hitbox"):
 		if is_colliding_with_player:
 			return
