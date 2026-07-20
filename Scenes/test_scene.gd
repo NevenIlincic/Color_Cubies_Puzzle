@@ -22,6 +22,7 @@ var is_level_completed: bool = false
 @onready var player_colliding_sound: AudioStreamPlayer2D = $Player_Colliding_Sound
 @onready var player_moving_sound: AudioStreamPlayer2D = $Player_Moving_Sound
 @onready var level_completed_sound: AudioStreamPlayer2D = $Level_Completed_Sound
+@onready var thank_you_label: Label = $Thank_You_Label
 
 var required_painted_cells: Dictionary = {}
 var checked_cells: Dictionary = {}
@@ -142,11 +143,15 @@ func check_is_level_completed():
 func on_level_is_completed():
 	LevelManager.add_to_completed_levels(current_level)
 	Options.last_unlocked_level += 1
-	next_level_label.visible = true
+	if current_level == 10:
+		thank_you_label.visible = true
+	else:
+		letter_label.play_animation()
+		next_level_label.visible = true
+
 	main_menu_label.visible = true
 	is_level_completed = true
 	level_completed_sound.play()
-	letter_label.play_animation()
 	for player in players:
 		if player:
 			spawn_paint_particles(player.global_position, Color.WHITE)

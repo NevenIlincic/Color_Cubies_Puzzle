@@ -383,6 +383,17 @@ theme_override_font_sizes/font_size = 64
 text = "MAIN MENU"
 script = ExtResource("24_q2r4x")
 
+[node name="Thank_You_Label" type="Label" parent="." unique_id=1588380761]
+visible = false
+texture_filter = 1
+texture_repeat = 1
+offset_top = 280.0
+offset_right = 1152.0
+offset_bottom = 344.0
+theme_override_font_sizes/font_size = 64
+text = "Thank you for playing!"
+horizontal_alignment = 1
+
 [connection signal="gui_input" from="Pause_Menu/Main_Menu_Label" to="." method="_on_main_menu_label_gui_input"]
 [connection signal="mouse_entered" from="Pause_Menu/Main_Menu_Label" to="Pause_Menu/Main_Menu_Label" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Pause_Menu/Main_Menu_Label" to="Pause_Menu/Main_Menu_Label" method="_on_mouse_exited"]

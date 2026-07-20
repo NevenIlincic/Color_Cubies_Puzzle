@@ -304,6 +304,7 @@ theme_override_font_sizes/font_size = 96
 text = "COLOR CUBIES"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Start_Label" type="Label" parent="Main_Menu_Labels" unique_id=1138379336]
 visible = false
@@ -327,6 +328,7 @@ offset_bottom = 386.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "OPTIONS"
+metadata/_edit_use_anchors_ = true
 
 [node name="Quit_Label" type="Label" parent="Main_Menu_Labels" unique_id=901919139]
 texture_filter = 1
@@ -338,6 +340,7 @@ offset_bottom = 450.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "QUIT"
+metadata/_edit_use_anchors_ = true
 
 [node name="Levels_Label" type="Label" parent="Main_Menu_Labels" unique_id=878221621]
 texture_filter = 1
@@ -349,6 +352,7 @@ offset_bottom = 322.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "LEVELS"
+metadata/_edit_use_anchors_ = true
 
 [node name="Made_By_Label" type="Label" parent="Main_Menu_Labels" unique_id=1249256487]
 texture_filter = 1
@@ -358,6 +362,7 @@ offset_top = 600.0
 offset_right = 299.0
 offset_bottom = 617.0
 text = "Made by Neven Ilinčić v1.0.0"
+metadata/_edit_use_anchors_ = true
 
 [node name="Made_With_Label" type="Label" parent="Main_Menu_Labels" unique_id=1361034838]
 texture_filter = 1
@@ -367,6 +372,7 @@ offset_top = 600.0
 offset_right = 1124.0
 offset_bottom = 617.0
 text = "Made with Godot Game Engine 4.7"
+metadata/_edit_use_anchors_ = true
 
 [node name="No_Save_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
 offset_left = 24.0
@@ -374,6 +380,7 @@ offset_top = 16.0
 offset_right = 524.0
 offset_bottom = 33.0
 text = "*Current version does not have SAVE. All progress will be lost."
+metadata/_edit_use_anchors_ = true
 
 [node name="Red" type="Sprite2D" parent="Main_Menu_Labels" unique_id=841769537]
 position = Vector2(360, 152)
