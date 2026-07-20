@@ -86,7 +86,6 @@ func fill_required_painted_cells_dict():
 			# Brojimo koliko ukupno ćelija za bojenje imamo
 				total_required += 1
 
-	print("Mapa skenirana. Ukupno ćelija za bojenje: ", total_required)
 func spawn_wall_glow():
 	camera.punch_zoom()
 	if Options.is_tile_glow_on:
@@ -129,20 +128,19 @@ func change_painted_cells_counters(tile_map_pos: Vector2i, current_alt_id: int, 
 	if required_painted_cells.has(tile_map_pos):
 		if required_painted_cells[tile_map_pos] == new_alt_id: #AKO JE ISPRAVNO OBOJEN IGRAC PRESAO PREKO POTREBNE CELIJE
 			painted_cells_total += 1
-			print(painted_cells_total)
 			check_is_level_completed()
 		else:
 			if required_painted_cells[tile_map_pos] == current_alt_id: #AKO JE POGRESNO OBOJEN IGRAC PRESAO PREKO ISPRAVNO OBOJENE CELIJE
 				painted_cells_total -= 1
 	else:
 		wrong_painted_cells_total += 1
-	#print(painted_cells_total, " ", wrong_painted_cells_total)
 
 func check_is_level_completed():
 	if (painted_cells_total == len(required_painted_cells) && wrong_painted_cells_total == 0):
 		on_level_is_completed()
 
 func on_level_is_completed():
+	LevelManager.add_to_completed_levels(current_level)
 	Options.last_unlocked_level += 1
 	next_level_label.visible = true
 	main_menu_label.visible = true

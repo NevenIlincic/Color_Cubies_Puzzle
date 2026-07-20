@@ -24,7 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="25_q2r4x"]
 [ext_resource type="PackedScene" uid="uid://c1bhq5fm64jg7" path="res://Scenes/Effects/Dialog/Dialog.tscn" id="27_s8unp"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kw30y"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nfmrh"]
 texture = ExtResource("4_10mtb")
 texture_region_size = Vector2i(64, 64)
 0:0/next_alternative_id = 7
@@ -42,7 +42,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/6 = 6
 0:0/6/modulate = Color(0, 1, 0.099999905, 1)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_518se"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7tbrw"]
 texture = ExtResource("3_8c5ma")
 texture_region_size = Vector2i(64, 64)
 0:0/next_alternative_id = 2
@@ -50,36 +50,36 @@ texture_region_size = Vector2i(64, 64)
 0:0/1 = 1
 0:0/1/modulate = Color(5.456, 4.999, 4.999, 1)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ebsyv"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2r4x"]
 texture = ExtResource("4_tq75k")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w2bir"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nja13"]
 texture = ExtResource("5_3vrl3")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nfmrh"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s8unp"]
 texture = ExtResource("6_6uspl")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7tbrw"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3y4ie"]
 texture = ExtResource("7_513u8")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_fhwqp"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_kw30y")
-sources/1 = SubResource("TileSetAtlasSource_518se")
-sources/2 = SubResource("TileSetAtlasSource_ebsyv")
-sources/3 = SubResource("TileSetAtlasSource_w2bir")
-sources/4 = SubResource("TileSetAtlasSource_nfmrh")
-sources/5 = SubResource("TileSetAtlasSource_7tbrw")
+sources/0 = SubResource("TileSetAtlasSource_nfmrh")
+sources/1 = SubResource("TileSetAtlasSource_7tbrw")
+sources/2 = SubResource("TileSetAtlasSource_q2r4x")
+sources/3 = SubResource("TileSetAtlasSource_nja13")
+sources/4 = SubResource("TileSetAtlasSource_s8unp")
+sources/5 = SubResource("TileSetAtlasSource_3y4ie")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q2r4x"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3xug"]
 texture = ExtResource("3_8c5ma")
 texture_region_size = Vector2i(64, 64)
 0:0/next_alternative_id = 2
@@ -87,33 +87,33 @@ texture_region_size = Vector2i(64, 64)
 0:0/1 = 1
 0:0/1/modulate = Color(5.455728, 5.455728, 5.455728, 1)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nja13"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3u3yd"]
 texture = ExtResource("4_tq75k")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s8unp"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xk5uc"]
 texture = ExtResource("5_3vrl3")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3y4ie"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_avk4t"]
 texture = ExtResource("6_6uspl")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3xug"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1q75p"]
 texture = ExtResource("7_513u8")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_8c5ma"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_q2r4x")
-sources/1 = SubResource("TileSetAtlasSource_nja13")
-sources/2 = SubResource("TileSetAtlasSource_s8unp")
-sources/3 = SubResource("TileSetAtlasSource_3y4ie")
-sources/4 = SubResource("TileSetAtlasSource_l3xug")
+sources/0 = SubResource("TileSetAtlasSource_l3xug")
+sources/1 = SubResource("TileSetAtlasSource_3u3yd")
+sources/2 = SubResource("TileSetAtlasSource_xk5uc")
+sources/3 = SubResource("TileSetAtlasSource_avk4t")
+sources/4 = SubResource("TileSetAtlasSource_1q75p")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06txj"]
 size = Vector2(260, 674)
@@ -363,7 +363,7 @@ offset_right = 1087.0
 offset_bottom = 648.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
-text = "NEXT LEVEL"
+text = "CONTINUE"
 script = ExtResource("24_q2r4x")
 
 [node name="Label_Hover_Sound" type="AudioStreamPlayer2D" parent="." unique_id=1214655600]

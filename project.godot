@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Color_Cubies"
-run/main_scene="uid://mqy6dcql07cl"
+run/main_scene="uid://bhrxeoddkvajy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,7 @@ PlayerManager="*uid://bla527natlbb6"
 TileGlowManager="*uid://cf2fr1stiefjm"
 BackgroundAudioManager="*uid://lrv1lgvda73x"
 Options="*uid://dmbapd3mc4ayf"
+LevelManager="*uid://dyvivq61wo787"
 
 [display]
 

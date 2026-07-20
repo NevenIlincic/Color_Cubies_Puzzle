@@ -19,16 +19,17 @@ func _ready() -> void:
 	check_is_level_playable()
 
 func check_is_level_playable():
-	if level_number > Options.last_unlocked_level:
-		gray_rect.visible = true
-		locked.visible = true
-	elif level_number < Options.last_unlocked_level:
-		gray_rect.visible = false
-		locked.visible = false
+	if level_number == 10:
+		if not LevelManager.check_is_last_level_unlocked():
+			gray_rect.visible = true
+			locked.visible = true
+		else:
+			gray_rect.visible = false
+			locked.visible = false
+	
+	if LevelManager.check_is_level_completed(level_number):
 		completed.visible = true
 	else:
-		gray_rect.visible = false
-		locked.visible = false
 		completed.visible = false
 
 func _on_color_rect_mouse_entered() -> void:
