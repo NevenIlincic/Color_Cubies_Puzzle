@@ -65,6 +65,7 @@ follow_focus = true
 horizontal_scroll_mode = 3
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer" unique_id=482564459]
+custom_maximum_size = Vector2(-1, 3750)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.5, 0.5)

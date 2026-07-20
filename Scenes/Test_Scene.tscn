@@ -136,7 +136,6 @@ tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAA
 tile_set = SubResource("TileSet_fhwqp")
 
 [node name="Wall_TileMap" type="TileMapLayer" parent="." unique_id=1743158878]
-texture_filter = 1
 texture_repeat = 1
 tile_set = SubResource("TileSet_8c5ma")
 

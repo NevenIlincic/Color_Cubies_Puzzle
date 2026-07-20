@@ -68,7 +68,7 @@ func on_beat_punch():
 	if Options.is_tile_glow_on:
 		var tween = create_tween()
 		
-		tween.tween_property(wall_tile_map, "modulate", Color(3.964, 3.964, 3.964, 1.0), 0.01) # Svetli
+		tween.tween_property(wall_tile_map, "modulate", Color(2.5, 2.5, 2.5, 1.0), 0.01) # Svetli
 		tween.tween_property(wall_tile_map, "modulate", Color(1, 1, 1, 1), 0.3) # Vraća se
 	
 func return_random_tile_pos() -> Vector2i:
