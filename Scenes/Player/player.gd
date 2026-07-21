@@ -1,7 +1,7 @@
 extends Node2D
 class_name Player
 
-const SPEED = 5;
+const SPEED = 750;
 var horizontal_direction: float = 0.0
 var vertical_direction: float = 0.0
 var can_read_input: bool = true
@@ -84,8 +84,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			
 func _process(delta: float) -> void:
-	global_position.x += horizontal_direction * SPEED
-	global_position.y += vertical_direction * SPEED
+	global_position.x += horizontal_direction * SPEED * delta
+	global_position.y += vertical_direction * SPEED * delta
 	
 	if horizontal_direction == 0.0 and vertical_direction == 0.0:
 		can_read_input = true
