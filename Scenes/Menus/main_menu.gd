@@ -39,11 +39,11 @@ func _ready() -> void:
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.show_main_menu.connect(_show_main_menu)
 	
-	#CrazyGamesSDK
-	if not Options.is_crazy_sdk_already_initialized:
-		await CrazyGames.is_initialised_async()
-		CrazyGames.Game.gameplay_start()
-		Options.initialize_crazy_games_sdk()
+	##CrazyGamesSDK
+	#if not Options.is_crazy_sdk_already_initialized:
+		##await CrazyGames.is_initialised_async()
+		##CrazyGames.Game.gameplay_start()
+		#Options.initialize_crazy_games_sdk()
 func _show_main_menu():
 	main_menu_labels.visible = true
 	level_node.visible = false
@@ -245,7 +245,7 @@ func _on_clear_save_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if Options.is_crazy_sdk_already_initialized:
 			LevelManager.completed_levels = {}
-			CrazyGames.Data.data_remove_item("completed_levels")
+			#CrazyGames.Data.data_remove_item("completed_levels")
 			Signals.change_level_display.emit()
 
 

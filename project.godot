@@ -29,18 +29,13 @@ TileGlowManager="*uid://cf2fr1stiefjm"
 BackgroundAudioManager="*uid://lrv1lgvda73x"
 Options="*uid://dmbapd3mc4ayf"
 LevelManager="*uid://dyvivq61wo787"
-CrazyGamesBridge="*uid://c5ct2t78lrsc5"
-CrazyGames="*uid://djs5ycpy5hnf5"
 
 [display]
 
 window/size/viewport_height=640
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="ignore"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/crazygames/plugin.cfg", "res://addons/crazysdk-godot-4/plugin.cfg", "res://addons/minimize/plugin.cfg")
 
 [gui]
 

@@ -56,8 +56,8 @@ func _ready() -> void:
 	else:
 		mobile_only.visible = false
 	
-	if Options.is_crazy_sdk_already_initialized:
-		CrazyGames.Game.gameplay_start()
+	#if Options.is_crazy_sdk_already_initialized:
+		#CrazyGames.Game.gameplay_start()
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_pressed("map"):
 		pause_menu.visible = true
@@ -73,10 +73,10 @@ func connect_to_signals():
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.spawn_circle_glow.connect(spawn_wall_glow)
 	
-	#CrazyGamesSDK
-	CrazyGamesBridge.callbacks.ad_started.connect(_on_ad_started)
-	CrazyGamesBridge.callbacks.ad_finished.connect(_on_ad_finished)
-	CrazyGamesBridge.callbacks.ad_error.connect(_on_ad_error)
+	##CrazyGamesSDK
+	#CrazyGamesBridge.callbacks.ad_started.connect(_on_ad_started)
+	#CrazyGamesBridge.callbacks.ad_finished.connect(_on_ad_finished)
+	#CrazyGamesBridge.callbacks.ad_error.connect(_on_ad_error)
 
 func _on_ad_started():
 	do_when_ad(true, true)
@@ -170,8 +170,8 @@ func check_is_level_completed():
 		on_level_is_completed()
 
 func on_level_is_completed():
-	if Options.is_crazy_sdk_already_initialized:
-		CrazyGames.Game.gameplay_stop()
+	#if Options.is_crazy_sdk_already_initialized:
+		#CrazyGames.Game.gameplay_stop()
 	LevelManager.add_to_completed_levels(current_level)
 	Options.last_unlocked_level += 1
 	if current_level == 10:
@@ -246,8 +246,8 @@ func spawn_paint_particles(pos: Vector2, color: Color):
 
 func _on_main_menu_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		if Options.is_crazy_sdk_already_initialized:
-			CrazyGames.Game.gameplay_stop()
+		#if Options.is_crazy_sdk_already_initialized:
+			#CrazyGames.Game.gameplay_stop()
 		TileGlowManager.clear_particle_pool()
 		TileGlowManager.clear_circle_glow_particle_pool()
 		get_tree().change_scene_to_file("res://Scenes/Menus/Main_Menu.tscn")

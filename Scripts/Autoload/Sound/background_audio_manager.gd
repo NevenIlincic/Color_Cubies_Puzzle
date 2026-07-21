@@ -1,10 +1,11 @@
 extends AudioStreamPlayer2D
 
 const BACKGROUND_SOUND_1 = preload("uid://bgck7owvu15u0")
-const KADA_SU_TE_VIDELE = preload("uid://cexal16ouqp0y")
 const GDE_SMO_MOJE_MILO = preload("uid://r55kgblh3nfv")
+const KADA_SU_TE_VIDELE = preload("uid://cexal16ouqp0y")
 const KUCA_STRAVE = preload("uid://cwxn4mbysrfj7")
 const NE_ODLAZI = preload("uid://22ury762appg")
+
 
 var music_array = []
 var index: int = 0
