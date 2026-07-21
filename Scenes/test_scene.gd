@@ -39,6 +39,8 @@ var wrong_painted_cells_total: int = 0
 
 @export var current_level: int = 1
 
+@onready var mobile_only: Node2D = $Mobile_Only
+
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
 	connect_to_signals()
@@ -49,7 +51,13 @@ func _ready() -> void:
 	if current_level == 1:
 		dialog.visible = true
 		dialog.show_text()
-
+	if Options.is_mobile:
+		mobile_only.visible = true
+	else:
+		mobile_only.visible = false
+	
+	if Options.is_crazy_sdk_already_initialized:
+		CrazyGames.Game.gameplay_start()
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_pressed("map"):
 		pause_menu.visible = true
@@ -64,6 +72,27 @@ func _unhandled_input(event: InputEvent) -> void:
 func connect_to_signals():
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.spawn_circle_glow.connect(spawn_wall_glow)
+	
+	#CrazyGamesSDK
+	CrazyGamesBridge.callbacks.ad_started.connect(_on_ad_started)
+	CrazyGamesBridge.callbacks.ad_finished.connect(_on_ad_finished)
+	CrazyGamesBridge.callbacks.ad_error.connect(_on_ad_error)
+
+func _on_ad_started():
+	do_when_ad(true, true)
+func _on_ad_finished():
+	do_when_ad(false, false)
+
+func _on_ad_error(_error = ""):
+	do_when_ad(false, true)
+
+func do_when_ad(is_paused: bool, is_muted: bool):
+	get_tree().paused = is_paused
+	var master_bus = AudioServer.get_bus_index("Master")
+	var background_bus = AudioServer.get_bus_index("Background")
+	
+	AudioServer.set_bus_mute(master_bus, is_muted)
+	AudioServer.set_bus_mute(background_bus, is_muted)
 
 func fill_required_painted_cells_dict():
 	var total_required: int = 0
@@ -141,6 +170,8 @@ func check_is_level_completed():
 		on_level_is_completed()
 
 func on_level_is_completed():
+	if Options.is_crazy_sdk_already_initialized:
+		CrazyGames.Game.gameplay_stop()
 	LevelManager.add_to_completed_levels(current_level)
 	Options.last_unlocked_level += 1
 	if current_level == 10:
@@ -159,7 +190,8 @@ func on_level_is_completed():
 			player.queue_free()
 			player.stop_player()
 			player.is_level_completed = true
-		
+			
+	#var result = await CrazyGames.Ad.request_ad_async("midgame")
 func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", player_1, player_2, spawn_position)
 
@@ -214,6 +246,8 @@ func spawn_paint_particles(pos: Vector2, color: Color):
 
 func _on_main_menu_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if Options.is_crazy_sdk_already_initialized:
+			CrazyGames.Game.gameplay_stop()
 		TileGlowManager.clear_particle_pool()
 		TileGlowManager.clear_circle_glow_particle_pool()
 		get_tree().change_scene_to_file("res://Scenes/Menus/Main_Menu.tscn")
@@ -224,3 +258,20 @@ func _on_next_level_label_gui_input(event: InputEvent) -> void:
 		TileGlowManager.clear_pool()
 		var level_path: String = str("res://Scenes/Levels/Playable_Levels/Level_",current_level + 1, ".tscn")
 		get_tree().change_scene_to_file(level_path)
+
+
+func _on_map_color_rect_gui_input(event: InputEvent) -> void:
+	if Options.is_mobile:
+		if event is InputEventScreenTouch:
+			if event.pressed:
+				pause_menu.visible = true
+			else:
+				pause_menu.visible = false
+
+
+func _on_restart_color_rect_gui_input(event: InputEvent) -> void:
+	if Options.is_mobile:
+		if event is InputEventScreenTouch and event.pressed:
+			if not is_level_completed:
+				TileGlowManager.clear_pool()
+				get_tree().reload_current_scene()
