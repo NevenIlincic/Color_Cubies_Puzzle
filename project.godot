@@ -29,6 +29,7 @@ TileGlowManager="*uid://cf2fr1stiefjm"
 BackgroundAudioManager="*uid://lrv1lgvda73x"
 Options="*uid://dmbapd3mc4ayf"
 LevelManager="*uid://dyvivq61wo787"
+Bridge="*uid://cx4klxojbw6ck"
 
 [display]
 
@@ -36,6 +37,10 @@ window/size/viewport_height=640
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="ignore"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg", "res://addons/playgama_bridge/plugin.cfg")
 
 [gui]
 

@@ -56,6 +56,9 @@ func _ready() -> void:
 	else:
 		mobile_only.visible = false
 	
+	#PlayGamaSDK
+	Bridge.platform.send_message(Bridge.PlatformMessage.LEVEL_STARTED)
+	
 	#if Options.is_crazy_sdk_already_initialized:
 		#CrazyGames.Game.gameplay_start()
 func _unhandled_input(event: InputEvent) -> void:
@@ -73,18 +76,45 @@ func connect_to_signals():
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.spawn_circle_glow.connect(spawn_wall_glow)
 	
+	#PlayGamaSDK
+	Bridge.platform.connect("audio_state_changed", Callable(self, "_on_audio_state_changed"))
+	Bridge.platform.connect("pause_state_changed", Callable(self, "_on_pause_state_changed"))
+	Bridge.advertisement.connect("interstitial_state_changed", Callable(self, "_on_interstitial_state_changed"))
+
+func pause_game():
+	get_tree().paused = true
+	Options.mute_unmute_audio(true)
+func unpause_game():
+	get_tree().paused = false
+	Options.mute_unmute_audio(not Bridge.platform.is_audio_enabled)
+	
+func _on_interstitial_state_changed(state):
+	match state:
+		"opened":
+			pause_game()
+		"closed", "failed":
+			unpause_game()
+
+func _on_pause_state_changed(is_paused):
+	if is_paused:
+		pause_game()
+	else:
+		unpause_game()
 	##CrazyGamesSDK
 	#CrazyGamesBridge.callbacks.ad_started.connect(_on_ad_started)
 	#CrazyGamesBridge.callbacks.ad_finished.connect(_on_ad_finished)
 	#CrazyGamesBridge.callbacks.ad_error.connect(_on_ad_error)
 
-func _on_ad_started():
-	do_when_ad(true, true)
-func _on_ad_finished():
-	do_when_ad(false, false)
 
-func _on_ad_error(_error = ""):
-	do_when_ad(false, true)
+func _on_audio_state_changed(is_enabled_sound: bool):
+	Options.mute_unmute_audio(!is_enabled_sound)
+#func _on_ad_started():
+	#do_when_ad(true, true)
+#func _on_ad_finished():
+	#do_when_ad(false, false)
+#
+#func _on_ad_error(_error = ""):
+	#do_when_ad(false, true)
 
 func do_when_ad(is_paused: bool, is_muted: bool):
 	get_tree().paused = is_paused
@@ -170,6 +200,12 @@ func check_is_level_completed():
 		on_level_is_completed()
 
 func on_level_is_completed():
+	#PlayGamaSDK
+	Bridge.platform.send_message(Bridge.PlatformMessage.LEVEL_COMPLETED)
+	if current_level != 1 and current_level != 3:
+		if Bridge.advertisement.is_interstitial_supported:
+			Bridge.advertisement.show_interstitial()
+	
 	#if Options.is_crazy_sdk_already_initialized:
 		#CrazyGames.Game.gameplay_stop()
 	LevelManager.add_to_completed_levels(current_level)
@@ -221,12 +257,10 @@ func _spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vecto
 	spawn_paint_particles(spawn_position, splash_color)
 	player_colliding_sound.play()
 
-
 func snap_to_grid(player: Player):
 	var tile_pos = map.local_to_map(map.to_local(player.global_position))
 	var cell_center = map.to_global(map.map_to_local(tile_pos))
 	player.global_position = cell_center
-
 
 func get_particle_from_pool() -> SplashEffect:
 	for p in particle_pool:

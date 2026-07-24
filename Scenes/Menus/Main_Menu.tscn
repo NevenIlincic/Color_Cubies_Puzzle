@@ -339,7 +339,7 @@ offset_right = 586.0
 offset_bottom = 450.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
-text = "QUIT"
+text = "MUTE SOUND"
 metadata/_edit_use_anchors_ = true
 
 [node name="Levels_Label" type="Label" parent="Main_Menu_Labels" unique_id=878221621]
@@ -377,6 +377,7 @@ text = "Made with Godot Game Engine 4.7"
 metadata/_edit_use_anchors_ = true
 
 [node name="Ads_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
+visible = false
 z_index = 10
 offset_left = 11.0
 offset_top = 16.0

@@ -18,6 +18,10 @@ var is_mobile: bool = false
 #CRAZYSDK
 var is_crazy_sdk_already_initialized: bool = false
 
+var is_playgama_sdk_already_initialized: bool = false
+
+#SOUND
+var is_audio_muted: bool = false
 
 #CAMERA SHAKE
 #func turn_camera_shake_on():
@@ -46,6 +50,7 @@ func check_is_mobile_web() -> bool:
 
 func turn_on_off_camera_shake_beat(is_turned_on: bool):
 	is_camera_shake_beat = is_turned_on
+	
 
 func turn_on_off_camera_shake_collision(is_turned_on: bool):
 	is_camera_shake_collision = is_turned_on
@@ -59,3 +64,13 @@ func turn_on_off_tile_glow(is_turned_on: bool):
 func initialize_crazy_games_sdk():
 	is_crazy_sdk_already_initialized = true
 	Signals.load_saved_data.emit()
+
+func initialize_playgama_sdk():
+	is_playgama_sdk_already_initialized = true
+
+func mute_unmute_audio(is_muted: bool):
+	is_audio_muted = is_muted
+	var master_bus = AudioServer.get_bus_index("Master")
+	var background_bus = AudioServer.get_bus_index("Background")
+	AudioServer.set_bus_mute(master_bus, is_muted)
+	AudioServer.set_bus_mute(background_bus, is_muted)

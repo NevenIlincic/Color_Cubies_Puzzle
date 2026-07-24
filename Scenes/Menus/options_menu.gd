@@ -10,6 +10,7 @@ extends Node2D
 
 func _ready() -> void:
 	set_checked_out_sprites()
+	Signals.change_options_display.connect(set_checked_out_sprites)
 
 
 func set_checked_out_sprites():
@@ -44,6 +45,7 @@ func execute_shake_on_beat_action():
 	button_click_sound.play()
 	Options.turn_on_off_camera_shake_beat(!Options.is_camera_shake_beat)
 	checked_out_beat.visible = Options.is_camera_shake_beat
+	Bridge.storage.set("is_camera_shake_beat", Options.is_camera_shake_beat, Callable(self, "_on_storage_set_completed"))
 
 func _on_shake_on_collision_color_rect_gui_input(event: InputEvent) -> void:
 	var current_time = Time.get_ticks_msec()
@@ -63,6 +65,7 @@ func execute_shake_on_collision_action():
 	button_click_sound.play()
 	Options.turn_on_off_camera_shake_collision(!Options.is_camera_shake_collision)
 	checked_out_collision.visible = Options.is_camera_shake_collision
+	Bridge.storage.set("is_camera_shake_collision", Options.is_camera_shake_collision, Callable(self, "_on_storage_set_completed"))
 
 func _on_effects_sound_color_rect_gui_input(event: InputEvent) -> void:
 	var current_time = Time.get_ticks_msec()
@@ -82,6 +85,7 @@ func execute_effects_sound_action():
 	button_click_sound.play()
 	Options.turn_on_off_effect_sounds(!Options.is_effect_sound_on)
 	checked_out_effects.visible = Options.is_effect_sound_on
+	Bridge.storage.set("is_effect_sound_on", Options.is_effect_sound_on, Callable(self, "_on_storage_set_completed"))
 
 func _on_tile_glow_on_beat_color_rect_gui_input(event: InputEvent) -> void:
 	var current_time = Time.get_ticks_msec()
@@ -101,3 +105,7 @@ func execute_tile_glow_on_beat_action():
 	button_click_sound.play()
 	Options.turn_on_off_tile_glow(!Options.is_tile_glow_on)
 	checked_out_tile_glow.visible = Options.is_tile_glow_on		
+	Bridge.storage.set("is_tile_glow", Options.is_tile_glow_on, Callable(self, "_on_storage_set_completed"))
+
+func _on_storage_set_completed(success):
+	pass

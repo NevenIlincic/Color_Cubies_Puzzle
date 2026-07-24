@@ -7,3 +7,4 @@ signal show_main_menu()
 
 signal load_saved_data()
 signal change_level_display()
+signal change_options_display()

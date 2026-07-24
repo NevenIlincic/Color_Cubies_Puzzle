@@ -35,15 +35,69 @@ func _ready() -> void:
 	players = get_tree().get_nodes_in_group("player")
 	if not BackgroundAudioManager.playing:
 		BackgroundAudioManager.play_background_sound()
+		
 	Signals.spawn_circle_glow.connect(on_beat_punch)
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.show_main_menu.connect(_show_main_menu)
 	
-	##CrazyGamesSDK
-	#if not Options.is_crazy_sdk_already_initialized:
-		##await CrazyGames.is_initialised_async()
-		##CrazyGames.Game.gameplay_start()
-		#Options.initialize_crazy_games_sdk()
+	#PlayGamaSDK
+	if not Options.is_playgama_sdk_already_initialized:
+		Bridge.platform.connect("audio_state_changed", Callable(self, "_on_audio_state_changed"))
+		Bridge.platform.connect("pause_state_changed", Callable(self, "_on_pause_state_changed"))
+		Bridge.storage.get(["completed_levels", "is_camera_shake_beat", "is_camera_shake_collision", "is_effect_sound_on", "is_tile_glow"], Callable(self, "_on_storage_get_completed"))
+		Bridge.advertisement.set_minimum_delay_between_interstitial(30)
+		Bridge.platform.language
+		Bridge.platform.send_message(Bridge.PlatformMessage.GAME_READY)
+		Options.initialize_playgama_sdk()
+		Options.mute_unmute_audio(not Bridge.platform.is_audio_enabled)
+	
+	if Options.is_audio_muted:
+		quit_label.text = "UNMUTE SOUND"
+	else:
+		quit_label.text = "MUTE SOUND"
+
+func pause_game():
+	get_tree().paused = true
+	Options.mute_unmute_audio(true)
+func unpause_game():
+	get_tree().paused = false
+	Options.mute_unmute_audio(not Bridge.platform.is_audio_enabled)
+	
+
+func _on_pause_state_changed(is_paused):
+	if is_paused:
+		pause_game()
+	else:
+		unpause_game()
+	
+func _on_storage_get_completed(success, data):
+	if success:
+		if data[0] != null:
+			LevelManager.load_completed_levels(data[0])
+		else:
+			LevelManager.completed_levels = {}
+		if data[1] != null:
+			Options.turn_on_off_camera_shake_beat("true" == data[1])
+		else:
+			Options.turn_on_off_camera_shake_beat(true)
+		if data[2] != null:
+			Options.turn_on_off_camera_shake_collision("true" == data[2])
+		else:
+			Options.turn_on_off_camera_shake_collision(true)
+		if data[3] != null:
+			Options.turn_on_off_effect_sounds("true" == data[3])
+		else:
+			Options.turn_on_off_effect_sounds(true)
+		if data[4] != null:
+			Options.turn_on_off_tile_glow("true" == data[4])
+		else:
+			Options.turn_on_off_tile_glow(true)
+		
+		Signals.change_options_display.emit()
+		
+func _on_audio_state_changed(is_enabled_sound: bool):
+	Options.mute_unmute_audio(!is_enabled_sound)
+
 func _show_main_menu():
 	main_menu_labels.visible = true
 	level_node.visible = false
@@ -211,7 +265,12 @@ func _on_start_label_gui_input(event: InputEvent) -> void:
 func _on_quit_label_gui_input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		button_click_sound.play()
-		get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+		Options.mute_unmute_audio(!Options.is_audio_muted)
+		if Options.is_audio_muted:
+			quit_label.text = "UNMUTE SOUND"
+		else:
+			quit_label.text = "MUTE SOUND"
+		#get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 
 
 func _on_levels_label_mouse_entered() -> void:
