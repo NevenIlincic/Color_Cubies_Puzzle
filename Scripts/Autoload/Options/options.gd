@@ -68,9 +68,18 @@ func initialize_crazy_games_sdk():
 func initialize_playgama_sdk():
 	is_playgama_sdk_already_initialized = true
 
-func mute_unmute_audio(is_muted: bool):
-	is_audio_muted = is_muted
+func mute_unmute_audio(is_muted: bool, is_platform_call: bool):
+	if not is_platform_call:
+		is_audio_muted = is_muted
+		_mute_unmute_audio(is_muted)
+	else:
+		if not is_audio_muted:
+			_mute_unmute_audio(is_muted)
+		else:
+			_mute_unmute_audio(true)
+func _mute_unmute_audio(is_muted: bool):
 	var master_bus = AudioServer.get_bus_index("Master")
 	var background_bus = AudioServer.get_bus_index("Background")
 	AudioServer.set_bus_mute(master_bus, is_muted)
 	AudioServer.set_bus_mute(background_bus, is_muted)
+	

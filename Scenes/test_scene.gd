@@ -83,10 +83,10 @@ func connect_to_signals():
 
 func pause_game():
 	get_tree().paused = true
-	Options.mute_unmute_audio(true)
+	Options.mute_unmute_audio(true, true)
 func unpause_game():
 	get_tree().paused = false
-	Options.mute_unmute_audio(not Bridge.platform.is_audio_enabled)
+	Options.mute_unmute_audio(not Bridge.platform.is_audio_enabled, true)
 	
 func _on_interstitial_state_changed(state):
 	match state:
@@ -107,7 +107,7 @@ func _on_pause_state_changed(is_paused):
 
 
 func _on_audio_state_changed(is_enabled_sound: bool):
-	Options.mute_unmute_audio(!is_enabled_sound)
+	Options.mute_unmute_audio(!is_enabled_sound, true)
 #func _on_ad_started():
 	#do_when_ad(true, true)
 #func _on_ad_finished():
