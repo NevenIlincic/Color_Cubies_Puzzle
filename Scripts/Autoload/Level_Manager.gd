@@ -2,6 +2,8 @@ extends Node
 
 var completed_levels: Dictionary = {}
 
+var num_level_resets: int = 0
+
 func _ready() -> void:
 	Signals.load_saved_data.connect(_on_sdk_initialization)
 	
@@ -25,6 +27,12 @@ func check_is_level_completed(level_number: int):
 	if completed_levels.has(level_number):
 		return true
 	return false
+
+func check_for_interstitial_ad_on_reset():
+	num_level_resets += 1
+	if num_level_resets >= 5:
+		if Bridge.advertisement.is_interstitial_supported:
+			Bridge.advertisement.show_interstitial()
 
 #PlayGamaSDK
 func load_completed_levels(json_string: String):

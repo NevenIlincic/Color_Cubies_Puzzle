@@ -68,6 +68,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pause_menu.visible = false
 	if Input.is_action_just_pressed("level_restart"):
 		if not is_level_completed:
+			LevelManager.check_for_interstitial_ad_on_reset()
 			TileGlowManager.clear_pool()
 			get_tree().reload_current_scene()
 	if Input.is_action_just_pressed("next_dialog"):
@@ -92,9 +93,11 @@ func _on_interstitial_state_changed(state):
 	match state:
 		"opened":
 			pause_game()
-		"closed", "failed":
+		"closed":
+			LevelManager.num_level_resets = 0
 			unpause_game()
-
+		"failed":
+			unpause_game()
 func _on_pause_state_changed(is_paused):
 	if is_paused:
 		pause_game()
