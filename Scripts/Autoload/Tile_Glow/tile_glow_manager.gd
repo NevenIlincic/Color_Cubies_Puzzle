@@ -27,6 +27,7 @@ func get_particle_from_pool(current_level) -> TileGlowEffect:
 	particle_pool.append(new_p)
 	return new_p
 
+
 func get_circle_glow_from_pool(current_level: Level) -> CircleGlowEffect:
 	for p in circle_glow_pool:
 		if not p.emitting:

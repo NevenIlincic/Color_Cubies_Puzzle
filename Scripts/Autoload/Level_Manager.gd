@@ -32,8 +32,10 @@ func check_for_interstitial_ad_on_reset():
 	num_level_resets += 1
 	if num_level_resets >= 5:
 		if Bridge.advertisement.is_interstitial_supported:
-			Bridge.advertisement.show_interstitial()
+			call_deferred("_show_interstitial_deferred")
 
+func _show_interstitial_deferred():
+	Bridge.advertisement.show_interstitial()
 #PlayGamaSDK
 func load_completed_levels(json_string: String):
 	if json_string != null and json_string != "":

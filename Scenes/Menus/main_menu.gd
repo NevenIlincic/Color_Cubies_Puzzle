@@ -124,14 +124,15 @@ func _notification(what):
 		get_tree().quit() # default behavior
 
 func _process(delta: float) -> void:
-	for player in players:
-		if not player: continue
-		
-		var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
-		
-		if tile_map_pos != player.current_tile_position:
-			handle_tile_change(player, tile_map_pos)
-			player.current_tile_position = tile_map_pos
+	pass
+	#for player in players:
+		#if not player: continue
+		#
+		#var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
+		#
+		#if tile_map_pos != player.current_tile_position:
+			#handle_tile_change(player, tile_map_pos)
+			#player.current_tile_position = tile_map_pos
 		#change_tile_map_cell_color(player)
 			
 func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):

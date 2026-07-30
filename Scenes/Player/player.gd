@@ -29,7 +29,13 @@ var is_colliding_with_player: bool = false
 #particles
 @onready var move_trail: GPUParticles2D = $Move_Trail
 
-var current_tile_position: Vector2i
+var current_tile_position: Vector2i:
+	set(value):
+		if current_tile_position != value:
+			current_tile_position = value
+			var level = get_parent()
+			if level and level.has_method("handle_tile_change"):
+				level.handle_tile_change(self, current_tile_position)
 
 func move_right():
 	if can_move_right and not is_level_completed:
@@ -90,6 +96,13 @@ func _process(delta: float) -> void:
 	if horizontal_direction == 0.0 and vertical_direction == 0.0:
 		can_read_input = true
 		move_trail.emitting = false
+		
+	var level = get_parent()
+	if level:
+		var map: TileMapLayer = level.map
+		var tile_map_pos = map.local_to_map(map.to_local(global_position))
+		if tile_map_pos != current_tile_position:
+			current_tile_position = tile_map_pos
 
 #PLAYER HITBOX
 func _on_hit_box_area_entered(area: Area2D) -> void:

@@ -160,14 +160,17 @@ func spawn_wall_glow():
 
 			
 func _process(delta: float) -> void:
-	for player in players:
-		if not player: continue
-		
-		var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
-		
-		if tile_map_pos != player.current_tile_position:
-			handle_tile_change(player, tile_map_pos)
-			player.current_tile_position = tile_map_pos
+	pass
+	#for player in players:
+		#if not player: continue
+		#
+		#var local_pos = map.to_local(player.global_position)
+		#var tile_map_pos = map.local_to_map(local_pos)
+		##var tile_map_pos = map.local_to_map(map.to_local(player.global_position))
+		#
+		#if tile_map_pos != player.current_tile_position:
+			#handle_tile_change(player, tile_map_pos)
+			#player.current_tile_position = tile_map_pos
 
 func handle_tile_change(player, tile_map_pos):
 	var cell_center = map.to_global(map.map_to_local(tile_map_pos))
@@ -205,13 +208,8 @@ func check_is_level_completed():
 func on_level_is_completed():
 	#PlayGamaSDK
 	Bridge.platform.send_message(Bridge.PlatformMessage.LEVEL_COMPLETED)
-	if current_level != 1 and current_level != 3:
-		if Bridge.advertisement.is_interstitial_supported:
-			Bridge.advertisement.show_interstitial()
-	
-	#if Options.is_crazy_sdk_already_initialized:
-		#CrazyGames.Game.gameplay_stop()
 	LevelManager.add_to_completed_levels(current_level)
+	
 	Options.last_unlocked_level += 1
 	if current_level == 10:
 		thank_you_label.visible = true
@@ -222,14 +220,18 @@ func on_level_is_completed():
 	main_menu_label.visible = true
 	is_level_completed = true
 	level_completed_sound.play()
+	
 	for player in players:
 		if player:
 			spawn_paint_particles(player.global_position, Color.WHITE)
 			player_colliding_sound.play()
-			player.queue_free()
 			player.stop_player()
 			player.is_level_completed = true
-			
+			player.queue_free()
+	
+	if current_level != 1 and current_level != 3:
+		if Bridge.advertisement.is_interstitial_supported:
+			call_deferred("_show_interstitial_deferred")
 	#var result = await CrazyGames.Ad.request_ad_async("midgame")
 func spawn_new_player(player_1: Player, player_2: Player, spawn_position: Vector2):
 	call_deferred("_spawn_new_player", player_1, player_2, spawn_position)
@@ -312,3 +314,6 @@ func _on_restart_color_rect_gui_input(event: InputEvent) -> void:
 			if not is_level_completed:
 				TileGlowManager.clear_pool()
 				get_tree().reload_current_scene()
+
+func _show_interstitial_deferred():
+	Bridge.advertisement.show_interstitial()
