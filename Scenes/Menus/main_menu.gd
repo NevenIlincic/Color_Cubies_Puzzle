@@ -9,6 +9,7 @@ extends Node2D
 @onready var options_label: Label = $Main_Menu_Labels/Options_Label
 @onready var quit_label: Label = $Main_Menu_Labels/Quit_Label
 @onready var levels_label: Label = $Main_Menu_Labels/Levels_Label
+@onready var clear_save_label: Label = $Main_Menu_Labels/Clear_Save_Label
 
 var random_generator: RandomNumberGenerator;
 var random_positions: Array[Vector2i] = []
@@ -37,7 +38,12 @@ func _ready() -> void:
 	Signals.spawn_circle_glow.connect(on_beat_punch)
 	Signals.spawn_new_player.connect(spawn_new_player)
 	Signals.show_main_menu.connect(_show_main_menu)
-
+	
+	##CrazyGamesSDK
+	#if not Options.is_crazy_sdk_already_initialized:
+		##await CrazyGames.is_initialised_async()
+		##CrazyGames.Game.gameplay_start()
+		#Options.initialize_crazy_games_sdk()
 func _show_main_menu():
 	main_menu_labels.visible = true
 	level_node.visible = false
@@ -233,3 +239,22 @@ func _on_options_label_gui_input(event: InputEvent) -> void:
 		main_menu_labels.visible = false
 		level_node.visible = false
 		
+
+
+func _on_clear_save_label_gui_input(event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if Options.is_crazy_sdk_already_initialized:
+			LevelManager.completed_levels = {}
+			#CrazyGames.Data.data_remove_item("completed_levels")
+			Signals.change_level_display.emit()
+
+
+func _on_clear_save_label_mouse_entered() -> void:
+	label_hover_sound.play()
+	var tween = create_tween()
+	tween.tween_property(clear_save_label, "scale", Vector2(1.2, 1.2), 0.2).set_trans(Tween.TRANS_BACK)
+
+
+func _on_clear_save_label_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.tween_property(clear_save_label, "scale", Vector2(1.0, 1.0), 0.2)

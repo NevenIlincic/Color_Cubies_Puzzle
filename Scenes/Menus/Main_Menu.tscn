@@ -297,9 +297,9 @@ position = Vector2(0, -2)
 texture_filter = 1
 texture_repeat = 1
 offset_left = 280.0
-offset_top = 120.0
+offset_top = 122.0
 offset_right = 864.0
-offset_bottom = 217.0
+offset_bottom = 219.0
 theme_override_font_sizes/font_size = 96
 text = "COLOR CUBIES"
 horizontal_alignment = 1
@@ -376,22 +376,35 @@ offset_bottom = 617.0
 text = "Made with Godot Game Engine 4.7"
 metadata/_edit_use_anchors_ = true
 
-[node name="No_Save_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
+[node name="Ads_Label" type="Label" parent="Main_Menu_Labels" unique_id=595855984]
 z_index = 10
 offset_left = 11.0
 offset_top = 16.0
 offset_right = 511.0
 offset_bottom = 33.0
-text = "*Current version does not have SAVE. All progress will be lost."
+text = "*Current version does not have save. All progress will be lost."
 metadata/_edit_use_anchors_ = true
 
 [node name="Red" type="Sprite2D" parent="Main_Menu_Labels" unique_id=841769537]
-position = Vector2(360, 152)
+position = Vector2(360, 154)
 texture = ExtResource("9_s1bot")
 
 [node name="Blue" type="Sprite2D" parent="Main_Menu_Labels" unique_id=426577414]
-position = Vector2(464, 152)
+position = Vector2(464, 154)
 texture = ExtResource("10_juacl")
+
+[node name="Clear_Save_Label" type="Label" parent="Main_Menu_Labels" unique_id=919943552]
+visible = false
+texture_filter = 1
+texture_repeat = 1
+offset_left = 451.0
+offset_top = 10.0
+offset_right = 775.0
+offset_bottom = 74.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 48
+text = "CLEAR SAVE"
+metadata/_edit_use_anchors_ = true
 
 [node name="Level_Node" type="Node2D" parent="." unique_id=1561802469]
 visible = false

@@ -17,6 +17,10 @@ func _ready() -> void:
 	level_number_label.text = str(level_number)
 	level_selection.texture_normal = level_sprite
 	check_is_level_playable()
+	Signals.change_level_display.connect(_on_data_load)
+
+func _on_data_load():
+	check_is_level_playable()
 
 func check_is_level_playable():
 	if level_number == 10:

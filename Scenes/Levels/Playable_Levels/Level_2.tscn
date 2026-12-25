@@ -100,3 +100,67 @@ is_up_available = false
 [node name="Stop_Area12" parent="." index="37" unique_id=1558206378 instance=ExtResource("4_tmc55")]
 position = Vector2(608, 288)
 is_up_available = false
+
+[node name="Stop_Area13" parent="." index="40" unique_id=1262348866 instance=ExtResource("4_tmc55")]
+position = Vector2(352, 224)
+is_up_available = false
+
+[node name="Stop_Area14" parent="." index="41" unique_id=676650090 instance=ExtResource("4_tmc55")]
+position = Vector2(416, 224)
+is_up_available = false
+
+[node name="Stop_Area15" parent="." index="42" unique_id=1464748523 instance=ExtResource("4_tmc55")]
+position = Vector2(352, 288)
+is_down_available = false
+
+[node name="Stop_Area16" parent="." index="43" unique_id=756820329 instance=ExtResource("4_tmc55")]
+position = Vector2(416, 288)
+is_down_available = false
+
+[node name="Stop_Area17" parent="." index="44" unique_id=2009713579 instance=ExtResource("4_tmc55")]
+position = Vector2(480, 544)
+is_left_available = false
+
+[node name="Stop_Area18" parent="." index="45" unique_id=2129469701 instance=ExtResource("4_tmc55")]
+position = Vector2(480, 480)
+is_left_available = false
+
+[node name="Stop_Area19" parent="." index="46" unique_id=760568703 instance=ExtResource("4_tmc55")]
+position = Vector2(480, 416)
+is_left_available = false
+
+[node name="Stop_Area20" parent="." index="47" unique_id=2054832181 instance=ExtResource("4_tmc55")]
+position = Vector2(480, 352)
+is_left_available = false
+
+[node name="Stop_Area21" parent="." index="48" unique_id=787891090 instance=ExtResource("4_tmc55")]
+position = Vector2(672, 544)
+is_right_available = false
+
+[node name="Stop_Area22" parent="." index="49" unique_id=464808565 instance=ExtResource("4_tmc55")]
+position = Vector2(672, 480)
+is_right_available = false
+
+[node name="Stop_Area23" parent="." index="50" unique_id=634858252 instance=ExtResource("4_tmc55")]
+position = Vector2(672, 416)
+is_right_available = false
+
+[node name="Stop_Area24" parent="." index="51" unique_id=1770868235 instance=ExtResource("4_tmc55")]
+position = Vector2(672, 352)
+is_right_available = false
+
+[node name="Stop_Area25" parent="." index="52" unique_id=1283447248 instance=ExtResource("4_tmc55")]
+position = Vector2(800, 288)
+is_down_available = false
+
+[node name="Stop_Area26" parent="." index="53" unique_id=1459663299 instance=ExtResource("4_tmc55")]
+position = Vector2(864, 288)
+is_down_available = false
+
+[node name="Stop_Area27" parent="." index="54" unique_id=1333179837 instance=ExtResource("4_tmc55")]
+position = Vector2(864, 224)
+is_up_available = false
+
+[node name="Stop_Area28" parent="." index="55" unique_id=1917549450 instance=ExtResource("4_tmc55")]
+position = Vector2(800, 224)
+is_up_available = false

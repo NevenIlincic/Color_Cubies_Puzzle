@@ -20,7 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://dr00fxww4revf" path="res://Sprites/Cubies/green.png" id="22_3y4ie"]
 [ext_resource type="AudioStream" uid="uid://x57diugmb55w" path="res://Sounds/Effect/Level_Completed.wav" id="23_nfmrh"]
 [ext_resource type="PackedScene" uid="uid://dvb1oiwoewmxa" path="res://Scenes/Effects/Letter/Letter_Pop_Up.tscn" id="24_7tbrw"]
+[ext_resource type="Texture2D" uid="uid://bhtc5bgxhoepp" path="res://Sprites/Signs/Map.png" id="24_nja13"]
 [ext_resource type="Script" uid="uid://b802o3yurf5j4" path="res://Scenes/Menus/label.gd" id="24_q2r4x"]
+[ext_resource type="Texture2D" uid="uid://f4xy3dh6wool" path="res://Sprites/Signs/Restart.png" id="25_nja13"]
 [ext_resource type="AudioStream" uid="uid://42c7fc8y2a0f" path="res://Sounds/Effect/Label_Hover_Sound.wav" id="25_q2r4x"]
 [ext_resource type="PackedScene" uid="uid://c1bhq5fm64jg7" path="res://Scenes/Effects/Dialog/Dialog.tscn" id="27_s8unp"]
 
@@ -213,10 +215,10 @@ offset_bottom = 516.0
 [node name="Main_Menu_Label" type="Label" parent="Pause_Menu" unique_id=1545280335]
 texture_filter = 1
 texture_repeat = 1
-offset_left = 64.0
-offset_top = 40.0
-offset_right = 397.0
-offset_bottom = 104.0
+offset_left = 720.0
+offset_top = 552.0
+offset_right = 1053.0
+offset_bottom = 616.0
 mouse_filter = 0
 theme_override_font_sizes/font_size = 64
 text = "MAIN MENU"
@@ -393,6 +395,31 @@ theme_override_font_sizes/font_size = 64
 text = "Thank you for playing!"
 horizontal_alignment = 1
 
+[node name="Mobile_Only" type="Node2D" parent="." unique_id=1916264364]
+
+[node name="Map_Color_Rect" type="ColorRect" parent="Mobile_Only" unique_id=187344714]
+offset_right = 128.0
+offset_bottom = 128.0
+color = Color(1, 1, 1, 0)
+
+[node name="Map_Sprite" type="Sprite2D" parent="Mobile_Only/Map_Color_Rect" unique_id=1409892472]
+modulate = Color(1, 1, 1, 0.3019608)
+position = Vector2(64, 64)
+scale = Vector2(0.41071427, 0.3715987)
+texture = ExtResource("24_nja13")
+
+[node name="Restart_Color_Rect" type="ColorRect" parent="Mobile_Only" unique_id=1508611511]
+offset_left = 1016.0
+offset_right = 1152.0
+offset_bottom = 128.0
+color = Color(1, 1, 1, 0)
+
+[node name="Restart_Sprite" type="Sprite2D" parent="Mobile_Only/Restart_Color_Rect" unique_id=495085947]
+modulate = Color(1, 1, 1, 0.3019608)
+position = Vector2(72.00012, 64)
+scale = Vector2(0.32766995, 0.32766995)
+texture = ExtResource("25_nja13")
+
 [connection signal="gui_input" from="Pause_Menu/Main_Menu_Label" to="." method="_on_main_menu_label_gui_input"]
 [connection signal="mouse_entered" from="Pause_Menu/Main_Menu_Label" to="Pause_Menu/Main_Menu_Label" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Pause_Menu/Main_Menu_Label" to="Pause_Menu/Main_Menu_Label" method="_on_mouse_exited"]
@@ -402,3 +429,5 @@ horizontal_alignment = 1
 [connection signal="gui_input" from="Main_Menu_Label" to="." method="_on_main_menu_label_gui_input"]
 [connection signal="mouse_entered" from="Main_Menu_Label" to="Main_Menu_Label" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Main_Menu_Label" to="Main_Menu_Label" method="_on_mouse_exited"]
+[connection signal="gui_input" from="Mobile_Only/Map_Color_Rect" to="." method="_on_map_color_rect_gui_input"]
+[connection signal="gui_input" from="Mobile_Only/Restart_Color_Rect" to="." method="_on_restart_color_rect_gui_input"]
